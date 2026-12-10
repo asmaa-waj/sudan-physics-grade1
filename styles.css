@@ -39,7 +39,28 @@ table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #e8eef5;pad
 #flashcard{display:block;width:100%;min-height:140px;border:2px solid #bfdbfe;border-radius:16px;background:linear-gradient(135deg,#eff6ff,#f0fdfa);color:var(--blue);font-size:1.6em;cursor:pointer}
 .practice-controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
 .practice-controls button{min-width:110px}
-.vocab-choice{display:block;width:100%;text-align:right;border-radius:12px}
+.vocab-choice {
+    display: block;
+    width: 100%;
+    text-align: right;
+    border-radius: 12px;
+    /* Add button styles below */
+    min-height: 44px;
+    border: 1px solid var(--blue);
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 6px 0;
+    padding: 10px 14px;
+    transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+
+.vocab-choice:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(30,58,138,.18);
+    background: var(--blue-dark);
+}
 .vocab-feedback{min-height:1.8em;font-weight:700}
 .vocab-feedback:empty{display:none}
 .vocab-feedback.ok::before{content:"✓ "}

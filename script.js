@@ -28,6 +28,53 @@ function prerequisite(p, parent) {
     btn.setAttribute("aria-expanded", String(!text.hidden));
   };
 }
+function interactivePrerequisite(questions, parent) {
+  const s = section("أسئلة تمهيدية");
+  el("p", "تحقق من تذكرك للقوانين والوحدات قبل البدء.", s).className = "mt-0 text-slate-600";
+  
+  questions.forEach((q, qIndex) => {
+    const article = el("article", "", s);
+    article.className = "q prerequisite-question bg-blue-50";
+    
+    const title = el("h3", q.title, article);
+    title.id = `prerequisite-q${qIndex}-title`;
+    
+    const choicesDiv = el("div", "", article);
+    choicesDiv.className = "prerequisite-choices";
+    choicesDiv.setAttribute("role", "group");
+    choicesDiv.setAttribute("aria-labelledby", title.id);
+    
+    const feedback = el("p", "", article);
+    feedback.className = "prerequisite-feedback";
+    feedback.setAttribute("role", "status");
+    
+    let answered = false;
+    q.options.forEach(opt => {
+      const btn = button(opt.text, choicesDiv, () => {
+        if (answered) return;
+        answered = true;
+        
+        const isCorrect = opt.isCorrect;
+        btn.classList.add(isCorrect ? "ok" : "no");
+        
+        if (!isCorrect) {
+          // Highlight the correct answer
+          const correctBtn = Array.from(choicesDiv.children).find(b => b.dataset.correct === "true");
+          if (correctBtn) correctBtn.classList.add("ok");
+        }
+        
+        Array.from(choicesDiv.children).forEach(b => b.disabled = true);
+        
+        feedback.classList.add(isCorrect ? "feedback-ok" : "feedback-no");
+        feedback.textContent = isCorrect ? "إجابة صحيحة." : `إجابة غير صحيحة. تلميح: ${q.hint}`;
+      });
+      
+      btn.dataset.correct = String(opt.isCorrect);
+      const bdi = el("bdi", opt.text, btn);
+      bdi.dir = "ltr";
+    });
+  });
+}
 function speakWord(text) {
   if (!("speechSynthesis" in window)) { alert("المتصفح لا يدعم نطق الكلمات"); return; }
   speechSynthesis.cancel();
@@ -802,6 +849,113 @@ function renderLessonBreadcrumb(index, lesson, parent) {
   el("span", "›", breadcrumb).setAttribute("aria-hidden", "true");
   const current = el("span", lesson.title, breadcrumb);
   current.setAttribute("aria-current", "page");
+}
+function renderMathematicsLesson(i, L) {
+  const main = $("lesson");
+  function recordTask() { updateLessonProgress(); }
+
+  // 1. Prerequisites
+  interactivePrerequisite([
+    {
+      title: "١. إذا كان القانون v = d / t، فكيف نكتب القانون لجعل الزمن t هو موضوع القانون؟",
+      options: [
+        { text: "t = v × d", isCorrect: false },
+        { text: "t = d / v", isCorrect: true },
+        { text: "t = d + v", isCorrect: false }
+      ],
+      hint: "أعد ترتيب القانون بقسمة المسافة على السرعة لإيجاد الزمن."
+    },
+    {
+      title: "٢. إذا كانت المسافة بالمتر (m) والزمن بالثواني (s)، فما وحدة قياس السرعة؟",
+      options: [
+        { text: "متر (m)", isCorrect: false },
+        { text: "ثانية (s)", isCorrect: false },
+        { text: "متر/ثانية (m/s)", isCorrect: true }
+      ],
+      hint: "اقسم وحدة المسافة على وحدة الزمن."
+    }
+  ], main);
+
+  // 2. GPS Strategy
+  const strategy = section("استراتيجية حل المسائل (GPS)");
+  el("p", "اتبع هذه الخطوات الأربع لتنظيم الحل والتحقق من النتيجة.", strategy).className = "mt-0 text-slate-600";
+  const grid = el("div", "", strategy);
+  grid.className = "grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4";
+  
+  const steps = [
+    { num: "١", icon: "📋", title: "المعطيات", text: "استخرج الأرقام والمعلومات المعطاة." },
+    { num: "٢", icon: "🎯", title: "المطلوب", text: "حدد الكمية التي تبحث عنها." },
+    { num: "٣", icon: "📐", title: "القانون", text: "اختر القانون الذي يربط المعطيات بالمطلوب." },
+    { num: "٤", icon: "🧮", title: "التعويض والحل", text: "عوّض بالأرقام، واحسب وتأكد من الوحدات." }
+  ];
+  
+  steps.forEach(step => {
+    const card = el("article", "", grid);
+    card.className = "problem-solving-step";
+    el("span", step.num, card).className = "problem-solving-step-number";
+    el("span", step.icon, card).className = "problem-solving-step-icon";
+    const div = el("div", "", card);
+    el("h3", step.title, div).className = "m-0 text-blue-900";
+    el("p", step.text, div).className = "mb-0 mt-1";
+  });
+
+  // 3. Magic Triangle
+  const triangleSec = section("مثلث العلاقة");
+  const triGrid = el("div", "", triangleSec);
+  triGrid.className = "grid grid-cols-1 items-center gap-4 md:grid-cols-2";
+  
+  const triCard = el("article", "", triGrid);
+  triCard.className = "rounded-2xl border border-blue-200 bg-blue-50 p-5 text-center";
+  triCard.innerHTML = `<svg class="magic-triangle" viewBox="0 0 200 180" role="img"><polygon class="magic-triangle-shape" points="100,8 8,172 192,172"></polygon><line class="magic-triangle-divider" x1="54" y1="90" x2="146" y2="90"></line><line class="magic-triangle-divider" x1="100" y1="90" x2="100" y2="172"></line><text class="magic-triangle-label" x="100" y="67" text-anchor="middle" direction="ltr">d</text><text class="magic-triangle-label" x="70" y="139" text-anchor="middle" direction="ltr">v</text><text class="magic-triangle-label" x="130" y="139" text-anchor="middle" direction="ltr">t</text></svg>`;
+  
+  const triText = el("div", "", triGrid);
+  el("p", "غَطِّ على المتغير الذي تريده، وسيخبرك المثلث كيف تحسبه.", triText).className = "text-lg font-bold text-blue-900";
+  const ul = el("ul", "", triText); ul.className = "space-y-2";
+  el("li", "لإيجاد المسافة: ", ul).innerHTML += "<bdi dir='ltr'>d = v × t</bdi>";
+  el("li", "لإيجاد السرعة: ", ul).innerHTML += "<bdi dir='ltr'>v = d / t</bdi>";
+  el("li", "لإيجاد الزمن: ", ul).innerHTML += "<bdi dir='ltr'>t = d / v</bdi>";
+
+  // 4. Warning
+  const warning = section("توحيد الوحدات");
+  const warnDiv = el("div", "", warning);
+  warnDiv.className = "rounded-2xl border border-amber-300 bg-amber-50 p-5 text-amber-950 shadow-sm";
+  el("p", "⚠️ تنبيه هام: قبل التعويض، تأكد أن جميع الوحدات من نفس النظام! مثلاً: حوّل الدقائق إلى ثوانٍ قبل القسمة.", warnDiv).className = "m-0 font-bold";
+
+  // 5. Example
+  const example = section("مثال محلول");
+  example.classList.add("examples-card");
+  el("p", "قطع راكب دراجة مسافة 1500 m في زمن 5 min. احسب سرعته بوحدة (m/s).", example);
+  const solBox = el("div", "", example);
+  solBox.hidden = true;
+  solBox.className = "mt-4 rounded-xl border border-teal-200 bg-white p-4";
+  solBox.innerHTML = `<ol class="m-0 space-y-3"><li>المعطيات: <bdi dir="ltr">d = 1500 m</bdi>، <bdi dir="ltr">t = 5 min</bdi>. نحول الزمن: <bdi dir="ltr">5 × 60 = 300 s</bdi>.</li><li>القانون: <bdi dir="ltr">v = d / t</bdi>.</li><li>الحل: <bdi dir="ltr">v = 1500 / 300 = 5 m/s</bdi>.</li></ol>`;
+  
+  const solBtn = button("إظهار الحل", example, () => {
+    solBox.hidden = !solBox.hidden;
+    solBtn.textContent = solBox.hidden ? "إظهار الحل" : "إخفاء الحل";
+    solBtn.setAttribute("aria-expanded", String(!solBox.hidden));
+  });
+  solBtn.className = "secondary-button";
+  solBtn.setAttribute("aria-expanded", "false");
+
+  // 6. Vocabulary (Using your existing function!)
+  L.vocabulary = [
+    { en: "Equation", ar: "معادلة", partOfSpeech: "اسم" },
+    { en: "Variable", ar: "متغير", partOfSpeech: "اسم" },
+    { en: "Substitute", ar: "يعوض", partOfSpeech: "فعل" },
+    { en: "Unit Consistency", ar: "توحيد الوحدات", partOfSpeech: "اسم" }
+  ];
+    // Add these to the end of renderMathematicsLesson in script.js
+  renderLessonSummary(L, main);
+  buildQuiz(L, i, el("div", "", main), step => {
+    const targets = [strategy, triangleSec, warning]; // These are the sections it will scroll to if they get a question wrong
+    (targets[step] || strategy).scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  vocabularyPractice(L.vocabulary, main);
+
+  // 7. Navigation
+  renderLessonNavigation(i, main);
 }
 function renderScienceLesson(i, L) {
   const main = $("lesson");

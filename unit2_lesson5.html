@@ -146,7 +146,61 @@
           </ol>
         </div>
       </section>
+            <!-- Vocabulary Section -->
+      <section class="border-t-4 border-blue-800 mt-8">
+        <h2>مفردات علمية جديدة</h2>
+        <p class="mt-0 text-slate-600">اضغط على أيقونة السماعة لسماع النطق الصحيح.</p>
+        
+        <div class="space-y-2">
+          <!-- Word 1 -->
+          <div class="flex items-center justify-between p-3 border border-slate-200 rounded-lg bg-white hover:bg-slate-50 transition">
+            <div class="flex items-center gap-3">
+              <span class="text-blue-900 font-bold">معادلة</span>
+              <span class="text-xs text-orange-500 bg-orange-50 px-2 py-0.5 rounded">اسم</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <bdi class="text-slate-700 font-mono text-sm" dir="ltr">Equation</bdi>
+              <button type="button" onclick="speakWord('Equation')" class="text-blue-500 hover:text-blue-700 text-lg" aria-label="استمع إلى النطق">🔊</button>
+            </div>
+          </div>
 
+          <!-- Word 2 -->
+          <div class="flex items-center justify-between p-3 border border-slate-200 rounded-lg bg-white hover:bg-slate-50 transition">
+            <div class="flex items-center gap-3">
+              <span class="text-blue-900 font-bold">متغير</span>
+              <span class="text-xs text-orange-500 bg-orange-50 px-2 py-0.5 rounded">اسم</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <bdi class="text-slate-700 font-mono text-sm" dir="ltr">Variable</bdi>
+              <button type="button" onclick="speakWord('Variable')" class="text-blue-500 hover:text-blue-700 text-lg" aria-label="استمع إلى النطق">🔊</button>
+            </div>
+          </div>
+
+          <!-- Word 3 -->
+          <div class="flex items-center justify-between p-3 border border-slate-200 rounded-lg bg-white hover:bg-slate-50 transition">
+            <div class="flex items-center gap-3">
+              <span class="text-blue-900 font-bold">يعوض</span>
+              <span class="text-xs text-blue-500 bg-blue-50 px-2 py-0.5 rounded">فعل</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <bdi class="text-slate-700 font-mono text-sm" dir="ltr">Substitute</bdi>
+              <button type="button" onclick="speakWord('Substitute')" class="text-blue-500 hover:text-blue-700 text-lg" aria-label="استمع إلى النطق">🔊</button>
+            </div>
+          </div>
+
+          <!-- Word 4 -->
+          <div class="flex items-center justify-between p-3 border border-slate-200 rounded-lg bg-white hover:bg-slate-50 transition">
+            <div class="flex items-center gap-3">
+              <span class="text-blue-900 font-bold">توحيد الوحدات</span>
+              <span class="text-xs text-orange-500 bg-orange-50 px-2 py-0.5 rounded">اسم</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <bdi class="text-slate-700 font-mono text-sm" dir="ltr">Unit Consistency</bdi>
+              <button type="button" onclick="speakWord('Unit Consistency')" class="text-blue-500 hover:text-blue-700 text-lg" aria-label="استمع إلى النطق">🔊</button>
+            </div>
+          </div>
+        </div>
+      </section>
       <nav class="lesson-navigation" aria-label="التنقل بين الدروس">
         <a class="lesson-nav-button lesson-nav-previous" href="unit2_lesson4.html">الدرس السابق</a>
         <a class="lesson-nav-button lesson-nav-next" href="unit2.html">الدرس التالي</a>
