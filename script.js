@@ -545,11 +545,7 @@ const MENU_UNITS = [
 ];
 const AVAILABLE_LESSONS = new Set(LESSONS.map((_, index) => index).filter(hasLessonContent));
 const UNIT_LESSON_NUMBERS = new Map([[4, 1], [5, 2], [6, 3], [7, 4], [8, 5]]);
-const LESSON_ROUTES = new Map([
-  [0, "lesson1.html"], [1, "lesson2.html"], [2, "lesson3.html"], [3, "lesson4.html"],
-  [4, "unit2_lesson1.html"], [5, "unit2_lesson2.html"], [6, "lesson7.html"],
-  [7, "unit2_lesson4.html"], [8, "unit2_lesson5.html"]
-]);
+const LESSON_ROUTES = new Map([[4, "unit2_lesson1.html"], [5, "unit2_lesson2.html"], [6, "lesson7.html"], [7, "unit2_lesson4.html"], [8, "unit2_lesson5.html"]]);
 const menuButtons = Array(LESSONS.length);
 const menuGroups = [];
 let activeLesson = -1;
@@ -767,42 +763,20 @@ function buildQuiz(L, i, holder, goToStep) {
   math(quiz);
 }
 function renderLessonNavigation(index, parent) {
-  const existingNavigation = parent.querySelector(".lesson-navigation");
-  if (existingNavigation) existingNavigation.remove();
   renderLessonCompletionButton(index, parent);
-  if (index === 3) {
-    const assessment = el("section", "", parent);
-    assessment.className = "lesson-related-section";
-    el("h2", "تقويم الوحدة الأولى", assessment);
-    el("p", "اختبر فهمك لموضوعات الوحدة الأولى.", assessment);
-    const assessmentLink = el("a", "ابدأ التقويم", assessment);
-    assessmentLink.href = "assessment1.html";
-    assessmentLink.className = "lesson-nav-button lesson-related-link";
-  }
-
   const nav = el("nav", "", parent);
   nav.className = "next-lesson lesson-navigation";
   nav.setAttribute("aria-label", "التنقل بين الدروس");
-  const addNavigationItem = (targetIndex, label, className) => {
-    const target = LESSONS[targetIndex];
-    if (!target) {
-      const disabled = el("button", "", nav);
-      disabled.type = "button";
-      disabled.disabled = true;
-      disabled.className = `lesson-nav-button ${className}`;
-      el("span", label, disabled).className = "lesson-nav-label";
-      return;
-    }
 
-    const link = el("a", "", nav);
-    link.className = `lesson-nav-button ${className}`;
-    link.href = `${LESSON_ROUTES.get(targetIndex) || `lesson1.html?lesson=${targetIndex + 1}`}#lesson-title`;
-    link.setAttribute("aria-label", `${label}: ${target.title}`);
-    el("span", label, link).className = "lesson-nav-label";
-    el("span", `${label}: ${target.title}`, link).className = "lesson-nav-target";
-  };
-  addNavigationItem(index - 1, "الدرس السابق", "lesson-nav-previous");
-  addNavigationItem(index + 1, "الدرس التالي", "lesson-nav-next");
+  const previous = el("a", "", nav);
+  previous.className = "lesson-nav-button lesson-nav-previous";
+  previous.href = index === 0 ? "index.html" : index === 6 ? "unit2_lesson2.html" : index === 7 ? "lesson7.html" : `lesson${index}.html`;
+  previous.textContent = index === 0 ? "العودة إلى الرئيسية" : index === 6 ? "الدرس السابق: الموضع والزمن" : index === 7 ? "الدرس السابق: منحنى الموضع والزمن" : "الدرس السابق";
+
+  const next = el("a", "", nav);
+  next.className = "lesson-nav-button lesson-nav-next";
+  next.href = index === 3 ? "assessment1.html" : index === 6 ? "unit2_lesson4.html" : index === 7 ? "index.html#unit-two" : `lesson${index + 2}.html`;
+  next.textContent = index === 3 ? "تقويم الوحدة الأولى" : index === 6 ? "الدرس التالي: السرعة المتجهة" : index === 7 ? "العودة إلى الوحدة الثانية" : "الدرس التالي";
 }
 function renderLessonSummary(L, parent) {
   if (!Array.isArray(L.summary) || L.summary.length === 0) return;
@@ -2412,7 +2386,7 @@ function renderEquationBuilderLesson(i, L) {
 }
 function show(i) {
   const L = LESSONS[i];
-  if (!L) return;
+  if (!L || !AVAILABLE_LESSONS.has(i)) return;
   $("lesson").replaceChildren();
   activeLesson = i;
   menuButtons.forEach((b, k) => {
@@ -2448,7 +2422,6 @@ function show(i) {
   if (!L.steps) {
     el("p", "هذا الدرس قيد الإعداد.", section("قريباً"));
     vocabularyPractice(L.vocabulary || [], $("lesson"));
-    renderLessonNavigation(i, $("lesson"));
     return;
   }
   const pre = section("ماذا يجب أن تعرف قبل الدرس؟");
@@ -2458,10 +2431,10 @@ function show(i) {
   if (L.examples) examples(L.examples);
   if (i === 6) positionTimeGraphActivity($("lesson"));
   if (L.simulation === "motion") {
-    const simulatorIntro = section("جرّب محاكي الحركة");
+    const simulatorIntro = section("ابدأ بالمحاكي المبسط");
     simulatorIntro.classList.add("simulator-intro");
     el("p", "شاهد حركة السيارة وقراءات المسافة والزمن، ثم جرّب الرسم البياني التفاعلي أدناه.", simulatorIntro);
-    const simulatorLink = el("a", "افتح محاكي الحركة", simulatorIntro);
+    const simulatorLink = el("a", "افتح محاكي الحركة المبسط", simulatorIntro);
     simulatorLink.href = "simple-motion-simulator.html";
     simulatorLink.className = "simulator-intro-link";
 
@@ -2560,10 +2533,7 @@ document.addEventListener("keydown", event => {
 if (menuMedia.addEventListener) menuMedia.addEventListener("change", syncMenuMode);
 else menuMedia.addListener(syncMenuMode);
 const staticLessonIndex = Number(document.body.dataset.staticLessonIndex);
-const requestedLesson = new URLSearchParams(window.location.search).get("lesson");
-const requestedLessonIndex = requestedLesson === null ? NaN : Number(requestedLesson) - 1;
-const hasRequestedLesson = Number.isInteger(requestedLessonIndex) && requestedLessonIndex >= 0 && requestedLessonIndex < LESSONS.length;
-if (!hasRequestedLesson && Number.isInteger(staticLessonIndex) && hasLessonContent(staticLessonIndex)) {
+if (Number.isInteger(staticLessonIndex) && hasLessonContent(staticLessonIndex)) {
   activeLesson = staticLessonIndex;
   menuButtons.forEach((item, index) => {
     if (item) label(index);
@@ -2574,24 +2544,10 @@ if (!hasRequestedLesson && Number.isInteger(staticLessonIndex) && hasLessonConte
   const staticVocabulary = vocabularyPractice(LESSONS[staticLessonIndex].vocabulary || [], $("lesson"));
   const staticNavigation = $("lesson").querySelector(".lesson-navigation");
   if (staticNavigation) $("lesson").insertBefore(staticVocabulary, staticNavigation);
-  const staticHeading = $("lesson").querySelector("h1");
-  if (staticHeading) {
-    staticHeading.id = "lesson-title";
-    staticHeading.tabIndex = -1;
-  }
-  renderLessonNavigation(staticLessonIndex, $("lesson"));
+  renderLessonCompletionButton(staticLessonIndex, $("lesson"));
   updateLessonProgress();
 } else {
   Array.from(AVAILABLE_LESSONS).forEach(i => label(i));
-  const lessonIndex = hasRequestedLesson ? requestedLessonIndex : Number(document.body.dataset.lessonIndex);
+  const lessonIndex = Number(document.body.dataset.lessonIndex);
   show(Number.isInteger(lessonIndex) ? lessonIndex : 0);
-}
-if (window.location.hash === "#lesson-title") {
-  const heading = $("lesson").querySelector("h1");
-  if (heading) {
-    heading.id = "lesson-title";
-    heading.tabIndex = -1;
-    heading.focus({ preventScroll: true });
-    window.scrollTo(0, 0);
-  }
 }
