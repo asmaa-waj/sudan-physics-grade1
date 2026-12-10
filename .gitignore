@@ -1,0 +1,6 @@
+textbook.pdf
+*.pdf
+pages/
+drafts/
+.env
+node_modules/

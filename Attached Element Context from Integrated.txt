@@ -1,0 +1,29 @@
+Attached Element Context from Integrated Browser
+
+Element: div.equation-slots
+
+URL: http://127.0.0.1:8765/lesson4.html
+
+HTML Path: div.layout > main#lesson > section > div.equation-builder > div.equation-slots
+
+Outer HTML:
+```html
+<div class="equation-slots" aria-label="خانات معادلة المسافة على الزمن تساوي السرعة"><button type="button" class="equation-slot is-filled is-correct" dir="rtl" aria-label="الكمية 1: المسافة d"><span class="equation-slot-label">الكمية 1</span><span class="equation-slot-value"><span>المسافة</span><bdi dir="ltr">(d)</bdi></span></button><span class="equation-operator" aria-hidden="true">÷</span><button type="button" class="equation-slot is-filled is-correct" dir="rtl" aria-label="الكمية 2: الزمن t"><span class="equation-slot-label">الكمية 2</span><span class="equation-slot-value"><span>الزمن</span><bdi dir="ltr">(t)</bdi></span></button><span class="equation-operator" aria-hidden="true">=</span><button type="button" class="equation-slot is-filled is-correct" dir="rtl" aria-label="النتيجة: السرعة v"><span class="equation-slot-label">النتيجة</span><span class="equation-slot-value"><span>السرعة</span><bdi dir="ltr">(v)</bdi></span></button></div>
+```
+
+Dimensions:
+- top: 134px
+- left: 45px
+- width: 214px
+- height: 278px
+
+CSS:
+```css
+
+
+/* Resolved values */
+display: flex;
+height: 247.812px;
+unicode-bidi: isolate /*UA*/;
+width: 214px;
+```

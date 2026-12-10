@@ -1,0 +1,193 @@
+<!doctype html>
+<!-- Copyright notice: author and year are maintained in site-config.js. -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="تعرّف إلى النموذج الجسيمي ومخططات الحركة والمتجهات.">
+  <title>تمثيل الحركة | منصة الفيزياء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .motion-dot-track{position:relative;display:flex;min-height:44px;align-items:center;justify-content:space-between;padding-inline:5%;direction:ltr}
+    .motion-dot-track::before{position:absolute;inset-inline:3%;top:50%;height:2px;background:#cbd5e1;content:""}
+    .motion-dot{position:relative;z-index:1;width:13px;height:13px;flex:0 0 13px;border:2px solid #fff;border-radius:50%;background:#1e3a8a;box-shadow:0 0 0 1px #1e3a8a}
+    .motion-dot-track--uneven{display:block}
+    .motion-dot-track--uneven .motion-dot{position:absolute;top:50%;transform:translate(-50%,-50%)}
+    .motion-dot-track--accelerating .motion-dot:nth-child(1){left:5%}
+    .motion-dot-track--accelerating .motion-dot:nth-child(2){left:17%}
+    .motion-dot-track--accelerating .motion-dot:nth-child(3){left:36%}
+    .motion-dot-track--accelerating .motion-dot:nth-child(4){left:62%}
+    .motion-dot-track--accelerating .motion-dot:nth-child(5){left:95%}
+    .motion-dot-track--decelerating .motion-dot:nth-child(1){left:5%}
+    .motion-dot-track--decelerating .motion-dot:nth-child(2){left:38%}
+    .motion-dot-track--decelerating .motion-dot:nth-child(3){left:64%}
+    .motion-dot-track--decelerating .motion-dot:nth-child(4){left:83%}
+    .motion-dot-track--decelerating .motion-dot:nth-child(5){left:95%}
+    .motion-diagram-card{transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+    .motion-diagram-card:hover,.motion-diagram-card[open]{transform:translateY(-2px);border-color:#5eead4;box-shadow:0 8px 20px rgba(15,118,110,.12)}
+    .motion-diagram-card summary{cursor:pointer;list-style:none}
+    .motion-diagram-card summary::-webkit-details-marker{display:none}
+    .motion-diagram-card summary:focus-visible{outline:3px solid #2dd4bf;outline-offset:4px;border-radius:10px}
+    @media(prefers-reduced-motion:reduce){.motion-diagram-card{transition:none}}
+  </style>
+  <link rel="stylesheet" href="site-theme.css">
+  <script src="site-config.js" defer></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800" data-static-lesson-index="4">
+  <div id="menu-toggle-bar"><button id="menu-open" type="button" aria-label="الدروس" aria-controls="menu" aria-expanded="false">☰ الدروس</button></div>
+  <header class="lesson-site-header">
+    <a href="index.html">منصة الفيزياء <bdi class="site-author-mark" data-site-author dir="ltr"></bdi> <span>· الصف الأول الثانوي</span></a>
+  </header>
+  <div id="menu-backdrop" hidden></div>
+
+  <div class="layout">
+    <nav id="menu" aria-label="قائمة الدروس" aria-hidden="true" inert>
+      <div class="menu-header"><h2>قائمة الدروس</h2><button id="menu-close" type="button" aria-label="إغلاق قائمة الدروس">×</button></div>
+      <div id="menu-progress">
+        <div class="progress-label"><span id="lesson-progress-caption">تقدم الوحدة الحالية</span><strong id="lesson-progress-label">0%</strong></div>
+        <div id="lesson-progress" class="progress-track" role="progressbar" aria-label="نسبة إكمال الوحدة الحالية" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="lesson-progress-fill" class="progress-fill"></span>
+        </div>
+        <button id="clear-progress" class="clear-progress-button" type="button">مسح التقدم</button>
+        <p id="progress-status" class="progress-status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="menu-groups"></div>
+    </nav>
+    <main id="lesson">
+    <nav class="lesson-breadcrumb" aria-label="مسار التنقل">
+      <a href="index.html">الرئيسية</a><span aria-hidden="true">›</span>
+      <a href="index.html#unit-two">الوحدة الثانية: الحركة</a><span aria-hidden="true">›</span>
+      <span aria-current="page">تمثيل الحركة</span>
+    </nav>
+
+    <section class="lesson-intro border-t-4 border-teal-600">
+      <p class="mb-1 font-bold text-teal-700">الدرس الأول · الوحدة الثانية</p>
+      <h1 class="mb-2 mt-0">كيف نمثل الحركة؟</h1>
+      <div class="flex flex-col items-center gap-4 rounded-2xl border border-teal-100 bg-teal-50 p-4 sm:flex-row sm:p-5">
+        <span class="text-5xl" role="img" aria-label="شريط صور">🎞️</span>
+        <p class="m-0 text-slate-700">تخيل أنك التقطت صوراً لسيارة متحركة كل ثانية. إذا جمعت هذه الصور في صف واحد، ستحصل على مخطط الحركة، الذي يخبرك بسرعة واتجاه الجسم.</p>
+      </div>
+    </section>
+
+    <section class="border-t-4 border-blue-800">
+      <h2>النموذج الجسيمي</h2>
+      <p>لتبسيط دراسة الحركة، نتجاهل حجم وشكل الجسم ونمثله كنقطة (جسيم).</p>
+      <div class="grid grid-cols-1 items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:grid-cols-[1fr_auto_1fr]">
+        <div class="flex flex-col items-center gap-2 rounded-xl bg-white p-4 text-center shadow-sm">
+          <span class="text-6xl" role="img" aria-label="سيارة">🚗</span>
+          <span class="font-bold text-slate-600">الجسم الحقيقي</span>
+        </div>
+        <span class="rotate-180 text-4xl font-extrabold text-teal-700 sm:rotate-0" aria-label="يتحول إلى">←</span>
+        <div class="flex flex-col items-center gap-2 rounded-xl bg-white p-4 text-center shadow-sm">
+          <span class="flex h-16 w-16 items-center justify-center" role="img" aria-label="جسيم يمثل الجسم"><span class="h-5 w-5 rounded-full bg-slate-900"></span></span>
+          <span class="font-bold text-slate-600">نقطة تمثل الجسم</span>
+        </div>
+      </div>
+      <p class="mb-0 mt-4 rounded-xl bg-blue-50 p-4 text-center font-bold text-blue-900">سيارة أو عدّاء أو كرة: نمثل كل جسم بنقطة واحدة لتسهيل وصف حركته.</p>
+    </section>
+
+    <section class="border-t-4 border-teal-600">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="m-0">أنواع مخططات الحركة</h2>
+        <span class="interactive-badge mb-0">اضغط على كل مخطط لشرح الفكرة</span>
+      </div>
+      <p>تمثل كل نقطة موضع الجسم عند فترات زمنية متساوية. قارن المسافات بين النقاط:</p>
+
+      <div class="grid gap-4">
+        <details class="motion-diagram-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <summary>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-extrabold text-blue-900">سرعة ثابتة</span>
+              <span class="text-sm text-slate-500">المسافات بين النقاط متساوية</span>
+            </div>
+            <div class="motion-dot-track mt-3" role="img" aria-label="خمس نقاط متساوية التباعد تمثل سرعة ثابتة">
+              <span class="motion-dot"></span><span class="motion-dot"></span><span class="motion-dot"></span><span class="motion-dot"></span><span class="motion-dot"></span>
+            </div>
+          </summary>
+          <p class="mb-0 mt-3 rounded-lg bg-blue-50 p-3 font-semibold text-blue-900">المسافات متساوية، إذن السرعة ثابتة.</p>
+        </details>
+
+        <details class="motion-diagram-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <summary>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-extrabold text-teal-900">تسارع (زيادة السرعة)</span>
+              <span class="text-sm text-slate-500">المسافات تزداد تدريجياً</span>
+            </div>
+            <div class="motion-dot-track motion-dot-track--uneven motion-dot-track--accelerating mt-3" role="img" aria-label="خمس نقاط تزداد المسافات بينها تدريجياً">
+              <span class="motion-dot"></span><span class="motion-dot"></span><span class="motion-dot"></span><span class="motion-dot"></span><span class="motion-dot"></span>
+            </div>
+          </summary>
+          <p class="mb-0 mt-3 rounded-lg bg-teal-50 p-3 font-semibold text-teal-900">المسافات تزداد مع مرور الزمن، إذن الجسم يقطع مسافة أكبر في كل فترة متساوية وتزداد سرعته.</p>
+        </details>
+
+        <details class="motion-diagram-card rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+          <summary>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-extrabold text-amber-900">تباطؤ (نقصان السرعة)</span>
+              <span class="text-sm text-slate-500">المسافات تقل تدريجياً</span>
+            </div>
+            <div class="motion-dot-track motion-dot-track--uneven motion-dot-track--decelerating mt-3" role="img" aria-label="خمس نقاط تقل المسافات بينها تدريجياً">
+              <span class="motion-dot"></span><span class="motion-dot"></span><span class="motion-dot"></span><span class="motion-dot"></span><span class="motion-dot"></span>
+            </div>
+          </summary>
+          <p class="mb-0 mt-3 rounded-lg bg-amber-50 p-3 font-semibold text-amber-900">المسافات تقل مع مرور الزمن، إذن الجسم يقطع مسافة أقل في كل فترة متساوية وتنقص سرعته.</p>
+        </details>
+      </div>
+
+      <div class="mt-5 grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-[auto_1fr] sm:items-center">
+        <span class="text-4xl" aria-hidden="true">🧪</span>
+        <div>
+          <h3 class="m-0 text-blue-900">من المختبر: مؤقت الشريط المتقطع</h3>
+          <p class="mb-0 mt-1 text-slate-600">يرسم المؤقت نقاطاً على شريط ورقي بفواصل زمنية متساوية. عند تحرك الشريط، تكشف المسافات بين النقاط كيف تتغير سرعة الجسم.</p>
+        </div>
+        <figure class="m-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm sm:col-span-2">
+          <img src="assets/ticker-tape-experiment.jpg" alt="مؤقت الشريط المتقطع يسجل نقاطاً على شريط ورقي متحرك" width="768" height="768" class="aspect-video w-full object-cover object-center">
+          <figcaption class="p-3 text-center text-sm text-slate-600">صورة توضيحية لمؤقت الشريط ونقاط تسجل مواضع الجسم خلال فترات زمنية متساوية.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="border-t-4 border-blue-800">
+      <h2>المتجهات والاتجاه</h2>
+      <p>السهم يساعدنا على تمثيل كمية لها مقدار واتجاه، مثل السرعة المتجهة.</p>
+      <div class="grid grid-cols-1 gap-5 rounded-2xl border border-blue-200 bg-blue-50 p-5 md:grid-cols-2 md:items-center">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-24 shrink-0 font-bold text-blue-900">سرعة أكبر</span>
+            <svg viewBox="0 0 240 36" class="h-9 w-full" role="img" aria-label="سهم طويل يدل على سرعة أكبر" dir="ltr">
+              <line x1="8" y1="18" x2="220" y2="18" stroke="#0f766e" stroke-width="8" stroke-linecap="round"></line>
+              <path d="M220 5 L238 18 L220 31 Z" fill="#0f766e"></path>
+            </svg>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="w-24 shrink-0 font-bold text-blue-900">سرعة أقل</span>
+            <svg viewBox="0 0 240 36" class="h-9 w-full" role="img" aria-label="سهم قصير يدل على سرعة أقل" dir="ltr">
+              <line x1="8" y1="18" x2="94" y2="18" stroke="#0f766e" stroke-width="8" stroke-linecap="round"></line>
+              <path d="M94 5 L112 18 L94 31 Z" fill="#0f766e"></path>
+            </svg>
+          </div>
+          <p class="m-0 text-sm font-bold text-teal-800">طول السهم يمثل المقدار، ورأس السهم يبين اتجاه الحركة.</p>
+        </div>
+        <div class="grid gap-3">
+          <p class="m-0 rounded-xl bg-white p-4"><strong class="text-blue-900">المتجه:</strong> كمية لها مقدار واتجاه.</p>
+          <p class="m-0 rounded-xl bg-white p-4"><strong class="text-blue-900">الكمية القياسية:</strong> لها مقدار فقط، دون اتجاه.</p>
+        </div>
+      </div>
+    </section>
+
+    <nav class="lesson-navigation" aria-label="التنقل بين الدروس">
+      <a class="lesson-nav-button lesson-nav-previous w-full sm:w-auto" href="index.html#unit-two">الوحدة الثانية</a>
+      <a class="lesson-nav-button lesson-nav-next w-full sm:w-auto" href="unit2_lesson2.html">التالي: الموضع والزمن <span aria-hidden="true">←</span></a>
+    </nav>
+    </main>
+  </div>
+  <script src="lesson-data.js" defer></script>
+  <script src="script.js" defer></script>
+  <footer class="site-footer" data-site-footer></footer>
+</body>
+</html>

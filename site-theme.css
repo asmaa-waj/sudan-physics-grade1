@@ -1,0 +1,424 @@
+.site-author-mark {
+  color: #94a3b8;
+  font-size: .76em;
+  font-weight: 600;
+  unicode-bidi: isolate;
+}
+
+.home-brand .site-author-mark,
+.lesson-site-header a .site-author-mark {
+  margin-inline-start: 2px;
+}
+
+.site-brand-header {
+  box-sizing: border-box;
+  width: min(100%, 760px);
+  margin: 0 auto 12px;
+  padding: 0 18px;
+}
+
+.site-brand-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #1e3a8a;
+  font-size: 1.1rem;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.site-footer {
+  box-sizing: border-box;
+  width: min(100%, 1180px);
+  margin: 28px auto 8px;
+  padding: 14px 12px 4px;
+  border-top: 1px solid #dbe4ef;
+  color: #64748b;
+  font-size: .86rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0 0 4px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --blue: #93c5fd;
+    --blue-dark: #bfdbfe;
+    --teal: #5eead4;
+    --teal-dark: #2dd4bf;
+    --ink: #e2e8f0;
+    --muted: #a8b4c5;
+    --page: #0b1220;
+    --card: #111c2c;
+    --line: #334155;
+    --soft-blue: #172554;
+    --soft-teal: #123b3a;
+    --shadow: 0 8px 24px rgba(0, 0, 0, .24);
+  }
+
+  body,
+  body.bg-slate-50 {
+    background: var(--page) !important;
+    color: var(--ink) !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  .home-section-heading h2,
+  .home-lesson-card h3,
+  .assessment-placeholder h1,
+  .lesson-site-header a,
+  .site-brand-header a {
+    color: var(--blue) !important;
+  }
+
+  .home-hero h1,
+  .assessment-header-card h1 {
+    color: #fff !important;
+  }
+
+  section,
+  .q,
+  #menu,
+  .home-lesson-card,
+  .assessment-question,
+  .assessment-placeholder,
+  .matching-game,
+  .vocab-quiz,
+  .tools-card,
+  .measurement-card,
+  .measurement-element,
+  .matching-option,
+  .proportion-card,
+  .law-derivation-step,
+  .equation-builder,
+  .formula-compare-card,
+  .prefix-practice-card,
+  .accuracy-card,
+  .vocabulary-row,
+  .practice,
+  .prefix-table,
+  .equation-card,
+  .law-card,
+  .tool-card,
+  .unit-card {
+    border-color: var(--line) !important;
+    background-color: var(--card) !important;
+    color: var(--ink) !important;
+  }
+
+  .home-lessons {
+    background: transparent !important;
+  }
+
+  .home-hero,
+  .assessment-header-card {
+    background: linear-gradient(125deg, #10203f, #1e3a8a 64%, #115e59) !important;
+  }
+
+  .home-lesson-card p,
+  .home-section-heading > p,
+  .intro,
+  .step-label,
+  .accuracy-copy,
+  .measurement-copy,
+  .assessment-question legend,
+  .site-footer,
+  .lesson-site-header a span,
+  .home-grade {
+    color: var(--muted) !important;
+  }
+
+  .home-footer,
+  .site-footer {
+    border-color: var(--line);
+  }
+
+  .bg-white,
+  .bg-slate-50,
+  .bg-slate-100,
+  .bg-blue-50,
+  .bg-teal-50,
+  .bg-sky-50,
+  .bg-emerald-50,
+  .bg-gray-50 {
+    background-color: var(--card) !important;
+  }
+
+  .text-slate-800,
+  .text-slate-700,
+  .text-slate-600,
+  .text-blue-900,
+  .text-teal-900,
+  .text-gray-800,
+  .text-gray-700 {
+    color: var(--ink) !important;
+  }
+
+  .border-slate-200,
+  .border-slate-300,
+  .border-blue-200,
+  .border-teal-200,
+  .border-gray-200 {
+    border-color: var(--line) !important;
+  }
+
+  .q button,
+  .lesson-nav-previous,
+  .assessment-number-input,
+  .equation-slot,
+  .measurement-input,
+  .matching-option {
+    border-color: var(--line) !important;
+    background: #182538 !important;
+    color: var(--ink) !important;
+  }
+
+  .unit-toggle,
+  #menu .lesson-button {
+    background: #182538 !important;
+    color: var(--ink) !important;
+  }
+
+  .unit-toggle[aria-expanded="true"],
+  #menu .lesson-button.active {
+    background: #1e3a5f !important;
+    color: #bfdbfe !important;
+  }
+
+  .motion-grid,
+  .position-graph-grid {
+    stroke: #334155;
+  }
+
+  .motion-axis,
+  .position-graph-axis {
+    stroke: #cbd5e1;
+  }
+
+  .chart-grid {
+    stroke: #334155;
+  }
+
+  .chart-axis {
+    stroke: #cbd5e1;
+  }
+
+  .chart-tick {
+    fill: #cbd5e1;
+  }
+
+  .lesson-intro details {
+    border-color: var(--line);
+    background: var(--card);
+  }
+
+  .prefix-practice {
+    border-color: var(--line);
+    background: var(--soft-teal);
+  }
+
+  .scientific-notation {
+    border-color: var(--line);
+    background: linear-gradient(135deg, #172554, #123b3a);
+  }
+
+  .scientific-notation-equation {
+    background: #182538;
+    color: var(--blue);
+  }
+
+  .prefix-table tbody tr:nth-child(even) {
+    background: #182538;
+  }
+
+  .symbol-unit-table th,
+  .symbol-unit-table td {
+    border-color: var(--line);
+  }
+
+  .proportion-table th,
+  .derivation-data-table th {
+    border-color: var(--line);
+    background: #182538;
+    color: var(--ink);
+  }
+
+  .equation-builder-feedback.feedback-ok {
+    background: #10251c;
+    color: #86efac;
+  }
+
+  .equation-builder-feedback.feedback-no {
+    background: #2b171b;
+    color: #fca5a5;
+  }
+
+  .symbol-unit-table th {
+    background: #182538;
+    color: var(--ink);
+  }
+
+  .motion-tick,
+  .motion-axis-label,
+  .position-graph-tick,
+  .position-graph-y-title,
+  .position-graph-x-title {
+    fill: #cbd5e1;
+    color: #cbd5e1;
+  }
+
+  .position-graph-point-label {
+    fill: #bfdbfe;
+  }
+
+  .position-graph-shell,
+  .motion-chart-shell {
+    border-color: var(--line);
+    background: #111c2c;
+  }
+
+  .lesson-nav-previous:hover,
+  .q button:hover:not(:disabled),
+  .matching-option:hover:not(:disabled) {
+    background: #24364e !important;
+  }
+
+  .matching-option.is-selected {
+    background: #1e3a5f !important;
+    color: #bfdbfe !important;
+  }
+
+  .prefix-practice-feedback.feedback-ok,
+  .matching-feedback.feedback-ok {
+    border-color: #166534;
+    background: #10251c;
+    color: #86efac;
+  }
+
+  .prefix-practice-feedback.feedback-no,
+  .matching-feedback.feedback-no {
+    border-color: #7f1d1d;
+    background: #2b171b;
+    color: #fca5a5;
+  }
+
+  .matching-option.is-matched {
+    border-color: #166534 !important;
+    background: #10251c !important;
+    color: #86efac !important;
+  }
+
+  .matching-option.is-incorrect {
+    border-color: #7f1d1d !important;
+    background: #2b171b !important;
+    color: #fca5a5 !important;
+  }
+
+  .site-author-mark {
+    color: #a8b4c5 !important;
+  }
+
+  .site-footer {
+    color: #a8b4c5 !important;
+  }
+
+  .simple-motion-page {
+    color-scheme: dark;
+    color: #e2e8f0;
+    background: #0b1220;
+  }
+
+  .simple-motion-page main {
+    border-color: #334155;
+    background: #111c2c;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .24);
+  }
+
+  .simple-motion-page h1,
+  .simple-motion-page h2 {
+    color: #bfdbfe;
+  }
+
+  .simple-motion-page .intro,
+  .simple-motion-page .step-label {
+    color: #cbd5e1;
+  }
+
+  .simple-motion-page .breadcrumbs a,
+  .simple-motion-page .breadcrumb-current,
+  .simple-motion-page .readout-value,
+  .simple-motion-page .graph-axis-label,
+  .simple-motion-page .math-line,
+  .simple-motion-page button.secondary {
+    color: #bfdbfe;
+  }
+
+  .simple-motion-page .breadcrumbs a:hover {
+    background: #1e293b;
+  }
+
+  .simple-motion-page .readout p,
+  .simple-motion-page .graph-wrap,
+  .simple-motion-page .calculation-step {
+    border-color: #334155;
+    background: #182538;
+  }
+
+  .simple-motion-page .readout-label,
+  .simple-motion-page .readout-unit,
+  .simple-motion-page .road-marker {
+    color: #a8b4c5;
+  }
+
+  .simple-motion-page .road {
+    border-color: #64748b;
+    background: repeating-linear-gradient(90deg, #94a3b8 0 22px, transparent 22px 40px) center / 100% 3px no-repeat, #334155;
+  }
+
+  .simple-motion-page .graph-wrap {
+    background: #0f172a;
+  }
+
+  .simple-motion-page .grid-line {
+    stroke: #334155;
+  }
+
+  .simple-motion-page .axis {
+    stroke: #cbd5e1;
+  }
+
+  .simple-motion-page .tick-label {
+    fill: #cbd5e1;
+  }
+
+  .simple-motion-page .calculation {
+    border-color: #166534;
+    background: #10251c;
+  }
+
+  .simple-motion-page .calculation h2 {
+    color: #86efac;
+  }
+
+  .simple-motion-page .calculation-step {
+    border-color: #1f5135;
+  }
+
+  .simple-motion-page .distance {
+    color: #93c5fd;
+  }
+
+  .simple-motion-page .time {
+    color: #fca5a5;
+  }
+
+  .simple-motion-page .velocity {
+    color: #86efac;
+  }
+}

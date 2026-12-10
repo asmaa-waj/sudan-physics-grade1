@@ -1,0 +1,535 @@
+<!doctype html>
+<!-- Copyright notice: author and year are maintained in site-config.js. -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8fafc">
+  <title>محاكي الحركة المبسط</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Cairo", Tahoma, Arial, sans-serif;
+      color: #1e293b;
+      background: #f8fafc;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 280px;
+      margin: 0;
+      padding: 18px;
+      line-height: 1.7;
+    }
+
+    main {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding: clamp(18px, 4vw, 32px);
+      border: 1px solid #dbe4ef;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+    }
+
+    h1 {
+      margin: 0;
+      color: #1e3a8a;
+      font-size: clamp(1.55rem, 5vw, 2rem);
+      line-height: 1.4;
+    }
+
+    .breadcrumbs { margin: 0 0 12px; }
+    .breadcrumbs ol {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .breadcrumbs li { display: inline-flex; align-items: center; gap: 2px; }
+    .breadcrumbs a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      padding: 0 6px;
+      border-radius: 8px;
+      color: #64748b;
+      font-size: .82rem;
+      text-decoration: none;
+    }
+    .breadcrumbs a:hover { background: #f1f5f9; color: #1e3a8a; }
+    .breadcrumb-current { padding: 0 6px; color: #1e3a8a; font-size: .82rem; font-weight: 700; }
+    .breadcrumb-separator { color: #94a3b8; font-size: .95rem; }
+
+    .simulator-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 8px;
+    }
+    .lesson-top-link,
+    .bottom-lesson-link {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #0d9488;
+      border-radius: 12px;
+      color: #0f766e;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      transition: background-color .16s ease, color .16s ease, transform .16s ease;
+    }
+    .lesson-top-link { flex: 0 0 auto; padding: 8px 14px; }
+    .lesson-top-link:hover { background: #f0fdfa; transform: translateY(-1px); }
+    .lesson-top-link:focus-visible,
+    .bottom-lesson-link:focus-visible,
+    .breadcrumbs a:focus-visible,
+    .related-card:focus-visible {
+      outline: 3px solid #0d9488;
+      outline-offset: 3px;
+    }
+
+    .intro { margin: 0 0 22px; color: #475569; }
+    h2 { margin: 0 0 12px; color: #1e3a8a; font-size: 1.2rem; }
+
+    .readout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .readout p {
+      display: flex;
+      min-height: 108px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin: 0;
+      padding: 12px;
+      border-radius: 12px;
+      background: #eff6ff;
+      text-align: center;
+    }
+
+    .readout-label { color: #64748b; font-size: .9rem; font-weight: 600; }
+    .readout-value { display: flex; align-items: baseline; gap: 6px; color: #1e3a8a; }
+    .readout output { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .readout-unit { color: #475569; font-size: .95rem; font-weight: 600; }
+
+    .road {
+      position: relative;
+      height: 22px;
+      margin: 46px 28px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 999px;
+      background: repeating-linear-gradient(90deg, #64748b 0 22px, transparent 22px 40px) center / 100% 3px no-repeat, #e2e8f0;
+    }
+
+    .car {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      width: 58px;
+      height: 42px;
+      transform: translate(-50%, -72%);
+      will-change: left;
+    }
+
+    .road-marker {
+      position: absolute;
+      top: 24px;
+      color: #64748b;
+      font-size: .82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .road-marker.start { left: 0; transform: translateX(-50%); }
+    .road-marker.end { left: 100%; transform: translateX(-50%); }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 28px 0 30px;
+    }
+
+    button {
+      min-width: 128px;
+      min-height: 52px;
+      padding: 10px 20px;
+      border: 2px solid #1e3a8a;
+      border-radius: 13px;
+      background: #1e3a8a;
+      color: #fff;
+      font: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button.secondary {
+      background: #fff;
+      color: #1e3a8a;
+    }
+
+    button:disabled { opacity: .65; cursor: default; }
+    #play-button:disabled {
+      border-color: #cbd5e1;
+      background: #e2e8f0;
+      color: #475569;
+      opacity: 1;
+    }
+    button:focus-visible { outline: 3px solid #0d9488; outline-offset: 3px; }
+
+    .graph-wrap {
+      overflow: hidden;
+      padding: 12px;
+      border: 1px solid #dbe4ef;
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+
+    #graph { display: block; width: 100%; height: auto; }
+    .graph-axis-label {
+      margin: 0;
+      padding-left: 10.3%;
+      color: #1e293b;
+      font-size: .82rem;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: left;
+    }
+    .graph-y-label { margin-bottom: 8px; }
+    .graph-x-label { margin-top: 8px; }
+    .grid-line { stroke: #dbe4ef; stroke-width: 1; }
+    .axis { stroke: #475569; stroke-width: 2; }
+    .tick-label { fill: #475569; font: 600 20px "Cairo", Tahoma, Arial, sans-serif; }
+    .motion-line { fill: none; stroke: #1e3a8a; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    .motion-dot { fill: #0d9488; stroke: #fff; stroke-width: 3; }
+
+    .calculation {
+      margin-top: 20px;
+      padding: 18px;
+      border: 1px solid #bbf7d0;
+      border-right: 4px solid #22c55e;
+      border-radius: 14px;
+      background: #f0fdf4;
+    }
+
+    .calculation[hidden] { display: none; }
+    .calculation h2 { color: #166534; }
+    .calculation-steps { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+    .calculation-step {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(120px, 1fr);
+      align-items: center;
+      gap: 12px;
+      min-height: 62px;
+      padding: 10px 14px;
+      border: 1px solid #dcfce7;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, .78);
+    }
+    .step-label { color: #475569; font-size: .95rem; font-weight: 700; }
+    .math-line {
+      display: flex;
+      min-height: 40px;
+      align-items: center;
+      justify-self: center;
+      gap: .45em;
+      direction: ltr;
+      unicode-bidi: isolate;
+      color: #1e293b;
+      font-size: clamp(1.25rem, 4vw, 1.55rem);
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .fraction {
+      display: inline-grid;
+      min-width: 1.4em;
+      grid-template-rows: auto 2px auto;
+      justify-items: center;
+      align-items: center;
+      line-height: 1.15;
+      text-align: center;
+    }
+    .fraction-bar { width: 100%; height: 2px; background: currentColor; }
+    .distance { color: #1d4ed8; }
+    .time { color: #dc2626; }
+    .velocity { color: #15803d; }
+    .unit { direction: ltr; unicode-bidi: isolate; font-size: .9em; }
+
+    .bottom-navigation { margin: 20px 0 26px; }
+    .bottom-lesson-link {
+      display: flex;
+      width: 100%;
+      min-height: 56px;
+      padding: 12px 18px;
+      background: #1e3a8a;
+      color: #fff;
+      font-size: 1.05rem;
+    }
+    .bottom-lesson-link:hover { background: #172554; transform: translateY(-1px); }
+
+    @media (max-width: 480px) {
+      body { padding: 10px; }
+      main { padding: 18px 14px; border-radius: 16px; }
+      .simulator-heading-row { align-items: stretch; flex-direction: column; gap: 8px; }
+      .lesson-top-link { width: 100%; }
+      .readout { grid-template-columns: 1fr; gap: 8px; }
+      .readout p { min-height: 104px; padding: 10px 6px; }
+      .readout-label { font-size: .82rem; }
+      .controls { gap: 12px; }
+      button { min-width: 0; flex: 1; padding-inline: 12px; }
+      .graph-wrap { padding: 10px; }
+      .tick-label { font-size: 24px; }
+      .calculation-step { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 10px; }
+      .step-label { font-size: .85rem; }
+      .math-line { font-size: 1.2rem; }
+      .calculation-step .step-label { text-align: center; }
+      .calculation-step .math-line { justify-self: center; }
+    }
+
+    @media (max-width: 340px) {
+      .readout p { min-height: 88px; }
+      .controls { flex-direction: column; }
+      .controls button { width: 100%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="site-theme.css">
+  <script src="site-config.js" defer></script>
+</head>
+<body class="simple-motion-page">
+  <header class="site-brand-header" data-site-brand-header></header>
+  <main>
+    <nav class="breadcrumbs" aria-label="مسار التنقل">
+      <ol>
+        <li><a href="index.html">الرئيسية</a><span class="breadcrumb-separator" aria-hidden="true">‹</span></li>
+        <li><a href="lesson7.html">الفيزياء</a><span class="breadcrumb-separator" aria-hidden="true">‹</span></li>
+        <li><span class="breadcrumb-current">الحركة والسرعة</span><span class="breadcrumb-separator" aria-hidden="true">‹</span></li>
+        <li><span class="breadcrumb-current" aria-current="page">المحاكي</span></li>
+      </ol>
+    </nav>
+    <div class="simulator-heading-row">
+      <h1>محاكي الحركة المبسط</h1>
+      <a class="lesson-top-link" href="lesson7.html">العودة إلى الدرس 📖</a>
+    </div>
+    <p class="intro">شاهد كيف تتحول حركة السيارة إلى خط في رسم المسافة والزمن.</p>
+
+    <section aria-labelledby="scene-title">
+      <h2 id="scene-title">الحركة على الطريق</h2>
+      <div class="readout" aria-label="قراءات الحركة">
+        <p>
+          <span class="readout-label">المسافة المقطوعة</span>
+          <span class="readout-value" dir="ltr"><output id="distance-readout">0</output><span class="readout-unit" dir="ltr">m</span></span>
+        </p>
+        <p>
+          <span class="readout-label">الزمن المستغرق</span>
+          <span class="readout-value" dir="ltr"><output id="time-readout">0</output><span class="readout-unit" dir="ltr">s</span></span>
+        </p>
+      </div>
+      <div id="road" class="road" role="img" aria-label="طريق مستقيم تتحرك عليه السيارة">
+        <svg id="car" class="car" viewBox="0 0 64 44" aria-hidden="true">
+          <path d="M8 25h5l5-12c1-3 3-4 6-4h19c3 0 5 1 7 4l6 12h3c3 0 5 2 5 5v5H5v-5c0-3 1-5 3-5Z" fill="#0d9488"/>
+          <path d="m22 13-4 10h14V12h-8c-1 0-2 0-2 1Zm13-1v11h16l-5-10c-1-1-2-1-3-1Z" fill="#ccfbf1"/>
+          <circle cx="18" cy="35" r="6" fill="#1e293b"/>
+          <circle cx="49" cy="35" r="6" fill="#1e293b"/>
+          <circle cx="18" cy="35" r="2.5" fill="#e2e8f0"/>
+          <circle cx="49" cy="35" r="2.5" fill="#e2e8f0"/>
+        </svg>
+        <span class="road-marker start">البداية · <bdi dir="ltr">0 m</bdi></span>
+        <span id="finish-marker" class="road-marker end">النهاية · <bdi dir="ltr"><span id="finish-distance">25</span> m</bdi></span>
+      </div>
+      <div class="controls">
+        <button id="play-button" type="button">▶ تشغيل</button>
+        <button id="reset-button" class="secondary" type="button">إعادة</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="graph-title">
+      <h2 id="graph-title">الرسم البياني للمسافة والزمن</h2>
+      <div class="graph-wrap">
+        <p class="graph-axis-label graph-y-label">المسافة <bdi dir="ltr">(m)</bdi></p>
+        <svg id="graph" viewBox="0 0 600 300" role="img" aria-labelledby="graph-title graph-description">
+          <desc id="graph-description">يُرسم خط المسافة مقابل الزمن بالتزامن مع حركة السيارة.</desc>
+          <g id="graph-grid"></g>
+          <line class="axis" x1="62" y1="264" x2="574" y2="264"/>
+          <line class="axis" x1="62" y1="264" x2="62" y2="26"/>
+          <path id="motion-line" class="motion-line" d=""/>
+          <circle id="motion-dot" class="motion-dot" cx="62" cy="264" r="6" visibility="hidden"/>
+        </svg>
+        <p class="graph-axis-label graph-x-label">الزمن <bdi dir="ltr">(s)</bdi></p>
+      </div>
+    </section>
+
+    <section id="calculation" class="calculation" aria-labelledby="calculation-title" hidden>
+      <h2 id="calculation-title">احسب السرعة</h2>
+      <ol class="calculation-steps" aria-label="خطوات حساب السرعة">
+        <li class="calculation-step">
+          <span class="step-label">١. القانون</span>
+          <span class="math-line" role="math" aria-label="السرعة تساوي المسافة مقسومة على الزمن">
+            <span>v</span><span>=</span>
+            <span class="fraction"><span>d</span><span class="fraction-bar"></span><span>t</span></span>
+          </span>
+        </li>
+        <li class="calculation-step">
+          <span class="step-label">٢. بالتعويض</span>
+          <span id="substitution-expression" class="math-line" role="math" aria-label="السرعة تساوي المسافة مقسومة على الزمن">
+            <span>v</span><span>=</span>
+            <span class="fraction"><span id="distance-numerator" class="distance">25</span><span class="fraction-bar"></span><span id="time-denominator" class="time">5</span></span>
+          </span>
+        </li>
+        <li class="calculation-step">
+          <span class="step-label">٣. النتيجة</span>
+          <span id="result-expression" class="math-line" role="math" aria-label="السرعة تساوي الناتج متر لكل ثانية">
+            <span>v</span><span>=</span>
+            <span id="velocity-result" class="velocity">5</span>
+            <span class="unit velocity" dir="ltr">m/s</span>
+          </span>
+        </li>
+      </ol>
+    </section>
+
+    <div class="bottom-navigation">
+      <a class="bottom-lesson-link" href="lesson7.html">الرجوع إلى الشرح النظري</a>
+    </div>
+  </main>
+
+  <script>
+    // Change these two values to try another constant-velocity scenario.
+    const totalDistance = 25; // meters
+    const totalTime = 5; // seconds
+
+    const plot = { left: 62, right: 570, top: 28, bottom: 264 };
+    const car = document.getElementById("car");
+    const road = document.getElementById("road");
+    const playButton = document.getElementById("play-button");
+    const resetButton = document.getElementById("reset-button");
+    const distanceReadout = document.getElementById("distance-readout");
+    const timeReadout = document.getElementById("time-readout");
+    const finishDistance = document.getElementById("finish-distance");
+    const motionLine = document.getElementById("motion-line");
+    const motionDot = document.getElementById("motion-dot");
+    const calculation = document.getElementById("calculation");
+    const distanceNumerator = document.getElementById("distance-numerator");
+    const timeDenominator = document.getElementById("time-denominator");
+    const velocityResult = document.getElementById("velocity-result");
+    const substitutionExpression = document.getElementById("substitution-expression");
+    const resultExpression = document.getElementById("result-expression");
+    let progress = 0;
+    let startTime = 0;
+    let animationFrame = 0;
+
+    const number = value => String(Number(value.toFixed(1)));
+    const graphX = seconds => plot.left + seconds / totalTime * (plot.right - plot.left);
+    const graphY = meters => plot.bottom - meters / totalDistance * (plot.bottom - plot.top);
+
+    function buildGraphGrid() {
+      const grid = document.getElementById("graph-grid");
+      const parts = [];
+
+      for (let tick = 0; tick <= 5; tick++) {
+        const x = graphX(totalTime * tick / 5);
+        const y = graphY(totalDistance * tick / 5);
+        const seconds = number(totalTime * tick / 5);
+        const meters = number(totalDistance * tick / 5);
+        parts.push(`<line class="grid-line" x1="${x}" y1="${plot.top}" x2="${x}" y2="${plot.bottom}"/>`);
+        parts.push(`<line class="grid-line" x1="${plot.left}" y1="${y}" x2="${plot.right}" y2="${y}"/>`);
+        parts.push(`<text class="tick-label" x="${x}" y="${plot.bottom + 23}" text-anchor="middle">${seconds}</text>`);
+        parts.push(`<text class="tick-label" x="${plot.left - 10}" y="${y + 5}" text-anchor="end">${meters}</text>`);
+      }
+
+      grid.innerHTML = parts.join("");
+    }
+
+    function render() {
+      const elapsed = progress * totalTime;
+      const distance = progress * totalDistance;
+      const x = graphX(elapsed);
+      const y = graphY(distance);
+
+      car.style.left = `${progress * 100}%`;
+      distanceReadout.value = number(distance);
+      timeReadout.value = number(elapsed);
+      motionLine.setAttribute("d", progress > 0 ? `M ${plot.left} ${plot.bottom} L ${x} ${y}` : "");
+      motionDot.setAttribute("cx", x);
+      motionDot.setAttribute("cy", y);
+      motionDot.setAttribute("visibility", progress > 0 ? "visible" : "hidden");
+    }
+
+    function finish() {
+      progress = 1;
+      render();
+      const velocity = totalDistance / totalTime;
+      distanceNumerator.textContent = number(totalDistance);
+      timeDenominator.textContent = number(totalTime);
+      velocityResult.textContent = number(velocity);
+      substitutionExpression.setAttribute("aria-label", `السرعة تساوي ${number(totalDistance)} m مقسومة على ${number(totalTime)} s`);
+      resultExpression.setAttribute("aria-label", `السرعة تساوي ${number(velocity)} m/s`);
+      calculation.hidden = false;
+      playButton.textContent = "اكتملت الحركة";
+      playButton.disabled = true;
+      animationFrame = 0;
+    }
+
+    function animate(timestamp) {
+      if (!startTime) startTime = timestamp;
+      progress = Math.min((timestamp - startTime) / (totalTime * 1000), 1);
+      render();
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(animate);
+      } else {
+        finish();
+      }
+    }
+
+    playButton.addEventListener("click", () => {
+      if (animationFrame || progress >= 1) return;
+      playButton.disabled = true;
+      playButton.textContent = "الحركة جارية...";
+      startTime = 0;
+      animationFrame = requestAnimationFrame(animate);
+    });
+
+    resetButton.addEventListener("click", () => {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+      startTime = 0;
+      progress = 0;
+      calculation.hidden = true;
+      playButton.disabled = false;
+      playButton.textContent = "▶ تشغيل";
+      render();
+    });
+
+    finishDistance.textContent = number(totalDistance);
+    buildGraphGrid();
+    render();
+  </script>
+  <footer class="site-footer" data-site-footer></footer>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<!-- Copyright notice: author and year are maintained in site-config.js. -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="اختبر فهمك لمفاهيم الوحدة الأولى في الفيزياء.">
+  <title>تقويم الوحدة الأولى | منصة الفيزياء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site-theme.css">
+  <script src="site-config.js" defer></script>
+</head>
+<body class="assessment-page">
+  <div id="menu-toggle-bar">
+    <button id="menu-open" type="button" aria-label="فتح قائمة الدروس" aria-controls="menu" aria-expanded="false">☰ الدروس</button>
+  </div>
+  <header class="lesson-site-header">
+    <a href="index.html">منصة الفيزياء <bdi class="site-author-mark" data-site-author dir="ltr"></bdi> <span>· الصف الأول الثانوي</span></a>
+  </header>
+  <div id="menu-backdrop" hidden></div>
+  <div class="layout">
+    <nav id="menu" aria-label="قائمة الدروس" aria-hidden="true" inert>
+      <div class="menu-header">
+        <h2>قائمة الدروس</h2>
+        <button id="menu-close" type="button" aria-label="إغلاق قائمة الدروس">×</button>
+      </div>
+      <div id="menu-progress">
+        <div class="progress-label"><span>تقويم الوحدة الأولى</span><strong>10 أسئلة</strong></div>
+        <div class="progress-track" role="progressbar" aria-label="عدد أسئلة تقويم الوحدة الأولى" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+          <span class="progress-fill" style="width:0"></span>
+        </div>
+      </div>
+      <div class="menu-unit">
+        <button class="unit-toggle" type="button" aria-expanded="true" aria-controls="unit-one-links">
+          <span>الوحدة الأولى: الفيزياء والمنهج العلمي</span>
+        </button>
+        <div id="unit-one-links">
+          <a class="lesson-button" href="lesson1.html">1. العلم والمنهج العلمي</a>
+          <a class="lesson-button" href="lesson2.html">2. القياس والكميات الفيزيائية</a>
+          <a class="lesson-button" href="lesson3.html">3. أدوات القياس والوحدات</a>
+          <a class="lesson-button" href="lesson4.html">4. اشتقاق القوانين</a>
+          <a class="lesson-button active" href="assessment1.html" aria-current="page">تقويم الوحدة الأولى</a>
+        </div>
+      </div>
+      <div class="menu-unit">
+        <button class="unit-toggle" type="button" aria-expanded="true" aria-controls="unit-two-links">
+          <span>الوحدة الثانية: الحركة</span>
+        </button>
+        <div id="unit-two-links">
+          <a class="lesson-button" href="lesson7.html">3. منحنى الموقع - الزمن</a>
+          <a class="lesson-button" href="unit2.html">صفحة الوحدة الثانية</a>
+        </div>
+      </div>
+    </nav>
+
+    <main id="lesson">
+      <nav class="lesson-breadcrumb" aria-label="مسار التنقل">
+        <a href="index.html">الرئيسية</a><span aria-hidden="true">›</span>
+        <a href="index.html#lessons">الوحدة الأولى</a><span aria-hidden="true">›</span>
+        <span aria-current="page">التقويم</span>
+      </nav>
+
+      <section class="assessment-header-card">
+        <span class="assessment-header-icon" aria-hidden="true">📝</span>
+        <div>
+          <p class="assessment-eyebrow">اختبار ختامي</p>
+          <h1>تقويم الوحدة الأولى: الفيزياء والمنهج العلمي</h1>
+          <p>اختبر فهمك للمفاهيم الأساسية. لديك 10 أسئلة.</p>
+        </div>
+      </section>
+
+      <form id="unit1-quiz" class="assessment-form" novalidate>
+        <fieldset class="assessment-question" data-question="q1" data-correct="b" data-answer-label="ب) الجزء أقل من الكل">
+          <legend><span class="question-number">1</span> أي من العبارات التالية تعتبر «قضية تحليلية»؟</legend>
+          <div class="assessment-options">
+            <label class="assessment-option"><input type="radio" name="q1" value="a"><span>أ) الحرارة تسبب غليان الماء</span></label>
+            <label class="assessment-option"><input type="radio" name="q1" value="b"><span>ب) الجزء أقل من الكل</span></label>
+            <label class="assessment-option"><input type="radio" name="q1" value="c"><span>ج) الشمس تشرق من الشرق</span></label>
+          </div>
+          <p class="question-feedback" aria-live="polite"></p>
+          <p class="question-hint" hidden><strong>تلميح:</strong> القضية التحليلية يُحكم عليها بالعقل والمنطق، ولا تحتاج إلى اختبار تجريبي.</p>
+        </fieldset>
+
+        <fieldset class="assessment-question" data-question="q2" data-correct="b" data-answer-label="ب) المعرفة المنظمة للجهل">
+          <legend><span class="question-number">2</span> ما هو التعريف الاصطلاحي للعلم؟</legend>
+          <div class="assessment-options">
+            <label class="assessment-option"><input type="radio" name="q2" value="a"><span>أ) إدراك الشيء على حقيقته.</span></label>
+            <label class="assessment-option"><input type="radio" name="q2" value="b"><span>ب) المعرفة المنظمة للجهل.</span></label>
+            <label class="assessment-option"><input type="radio" name="q2" value="c"><span>ج) إجراء التجارب المخبرية فقط.</span></label>
+          </div>
+          <p class="question-feedback" aria-live="polite"></p>
+          <p class="question-hint" hidden><strong>تلميح:</strong> لغةً هو إدراك الشيء على حقيقته، أما اصطلاحاً فهو المعرفة المنظمة للجهل.</p>
+        </fieldset>
+
+        <fieldset class="assessment-question" data-question="q3" data-correct="c" data-answer-label="ج) الحجم">
+          <legend><span class="question-number">3</span> أي من الكميات التالية تعتبر «كمية فيزيائية مشتقة»؟</legend>
+          <div class="assessment-options">
+            <label class="assessment-option"><input type="radio" name="q3" value="a"><span>أ) الطول</span></label>
+            <label class="assessment-option"><input type="radio" name="q3" value="b"><span>ب) الكتلة</span></label>
+            <label class="assessment-option"><input type="radio" name="q3" value="c"><span>ج) الحجم</span></label>
+          </div>
+          <p class="question-feedback" aria-live="polite"></p>
+          <p class="question-hint" hidden><strong>تلميح:</strong> الحجم ينتج من ضرب أبعاد الطول الثلاثة؛ لذلك يُشتق من كمية الطول.</p>
+        </fieldset>
+
+        <fieldset class="assessment-question" data-question="q4" data-correct="b" data-answer-label="ب) الزمن">
+          <legend><span class="question-number">4</span> أي من الكميات التالية تُعتبر «كمية فيزيائية أساسية»؟</legend>
+          <div class="assessment-options">
+            <label class="assessment-option"><input type="radio" name="q4" value="a"><span>أ) المساحة</span></label>
+            <label class="assessment-option"><input type="radio" name="q4" value="b"><span>ب) الزمن</span></label>
+            <label class="assessment-option"><input type="radio" name="q4" value="c"><span>ج) السرعة</span></label>
+          </div>
+          <p class="question-feedback" aria-live="polite"></p>
+          <p class="question-hint" hidden><strong>تلميح:</strong> الزمن كمية أساسية، بينما المساحة والسرعة كميتان مشتقتان.</p>
+        </fieldset>
+
+        <fieldset class="assessment-question" data-question="q5" data-correct="false" data-answer-label="خطأ">
+          <legend><span class="question-number">5</span> تُستخدم القدمة ذات الورنية لقياس الأطوال الكبيرة جداً مثل طول ملعب كرة القدم.</legend>
+          <div class="assessment-options">
+            <label class="assessment-option"><input type="radio" name="q5" value="true"><span>صح</span></label>
+            <label class="assessment-option"><input type="radio" name="q5" value="false"><span>خطأ</span></label>
+          </div>
+          <p class="question-feedback" aria-live="polite"></p>
+          <p class="question-hint" hidden><strong>تلميح:</strong> القدمة ذات الورنية تقيس أبعاداً صغيرة بدقة؛ أما ملعب كرة القدم فيحتاج إلى أداة قياس أطول.</p>
+        </fieldset>
+
+        <fieldset class="assessment-question" data-question="q6" data-correct="true" data-answer-label="صح">
+          <legend><span class="question-number">6</span> النظام الدولي للوحدات <bdi dir="ltr">(SI)</bdi> هو النظام الأكثر استخداماً عالمياً في القياسات الفيزيائية.</legend>
+          <div class="assessment-options">
+            <label class="assessment-option"><input type="radio" name="q6" value="true"><span>صح</span></label>
+            <label class="assessment-option"><input type="radio" name="q6" value="false"><span>خطأ</span></label>
+          </div>
+          <p class="question-feedback" aria-live="polite"></p>
+          <p class="question-hint" hidden><strong>تلميح:</strong> النظام الدولي معيار متفق عليه ويُستخدم على نطاق واسع حول العالم.</p>
+        </fieldset>
+
+        <fieldset class="assessment-question" data-question="q7" data-correct="1000" data-answer-label="1000 متر">
+          <legend><span class="question-number">7</span> 1 كيلومتر <bdi dir="ltr">(km)</bdi> يساوي ______ متر <bdi dir="ltr">(m)</bdi>.</legend>
+          <label class="assessment-number-label" for="q7-answer">اكتب العدد:</label>
+          <input id="q7-answer" class="assessment-number-input" type="text" name="q7" inputmode="numeric" pattern="[0-9]*" autocomplete="off" dir="ltr" aria-label="عدد الأمتار في كيلومتر واحد">
+          <p class="question-feedback" aria-live="polite"></p>
+          <p class="question-hint" hidden><strong>تلميح:</strong> السابقة كيلو تعني ألفاً، أي <bdi dir="ltr">1 km = 10³ m</bdi>.</p>
+        </fieldset>
+
+        <fieldset class="assessment-question" data-question="q8" data-correct="unit" data-answer-label="وحدة القياس أو وحدة معيارية">
+          <legend><span class="question-number">8</span> يُعرف القياس بأنه مقارنة كمية مجهولة بكمية من نوعها تسمى ______.</legend>
+          <label class="assessment-number-label" for="q8-answer">اكتب المصطلح:</label>
+          <input id="q8-answer" class="assessment-number-input" type="text" name="q8" autocomplete="off" aria-label="اسم الكمية المعيارية المستخدمة في القياس">
+          <p class="question-feedback" aria-live="polite"></p>
+          <p class="question-hint" hidden><strong>تلميح:</strong> هي كمية معيارية من النوع نفسه نقارن بها الكمية المجهولة.</p>
+        </fieldset>
+
+        <fieldset class="assessment-question" data-question="q9" data-correct="b" data-answer-label="ب) تزيد">
+          <legend><span class="question-number">9</span> إذا كانت المسافة <bdi dir="ltr">(d)</bdi> تزيد والزمن <bdi dir="ltr">(t)</bdi> ثابت، فإن السرعة <bdi dir="ltr">(v)</bdi>...</legend>
+          <div class="assessment-options">
+            <label class="assessment-option"><input type="radio" name="q9" value="a"><span>أ) تقل</span></label>
+            <label class="assessment-option"><input type="radio" name="q9" value="b"><span>ب) تزيد</span></label>
+            <label class="assessment-option"><input type="radio" name="q9" value="c"><span>ج) تبقى ثابتة</span></label>
+          </div>
+          <p class="question-feedback" aria-live="polite"></p>
+          <p class="question-hint" hidden><strong>تلميح:</strong> من العلاقة <bdi dir="ltr">v = d / t</bdi>، ومع ثبات الزمن تؤدي زيادة المسافة إلى زيادة السرعة.</p>
+        </fieldset>
+
+        <fieldset class="assessment-question" data-question="q10" data-correct="a" data-answer-label="أ) الرياضيات">
+          <legend><span class="question-number">10</span> ما هي الأداة التي تمنح الفيزياء الدقة وتساعد على التنبؤ بالنتائج؟</legend>
+          <div class="assessment-options">
+            <label class="assessment-option"><input type="radio" name="q10" value="a"><span>أ) الرياضيات</span></label>
+            <label class="assessment-option"><input type="radio" name="q10" value="b"><span>ب) الأدوات المخبرية</span></label>
+            <label class="assessment-option"><input type="radio" name="q10" value="c"><span>ج) الملاحظة فقط</span></label>
+          </div>
+          <p class="question-feedback" aria-live="polite"></p>
+          <p class="question-hint" hidden><strong>تلميح:</strong> الصيغ الرياضية تختصر العلاقات الفيزيائية بدقة وتسمح بحساب نتائج متوقعة.</p>
+        </fieldset>
+
+        <button class="assessment-submit" type="submit">إرسال الإجابات</button>
+      </form>
+
+      <section id="result-summary" class="assessment-result" aria-live="polite" tabindex="-1" hidden>
+        <h2>نتيجتك: <span id="result-score">0</span> من 10</h2>
+        <p id="result-message"></p>
+        <div class="assessment-result-actions">
+          <button id="retry-quiz" class="secondary-button" type="button">إعادة المحاولة</button>
+          <a class="lesson-nav-button lesson-nav-next" href="unit2.html">الذهاب إلى الوحدة الثانية</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="assessment1.js" defer></script>
+  <footer class="site-footer" data-site-footer></footer>
+</body>
+</html>

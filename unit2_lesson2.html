@@ -1,0 +1,167 @@
+<!doctype html>
+<!-- Copyright notice: author and year are maintained in site-config.js. -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="تعلّم الموضع والمسافة والإزاحة والفترة الزمنية في الحركة.">
+  <title>الموضع والزمن | منصة الفيزياء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site-theme.css">
+  <script src="site-config.js" defer></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800" data-static-lesson-index="5">
+  <div id="menu-toggle-bar"><button id="menu-open" type="button" aria-label="الدروس" aria-controls="menu" aria-expanded="false">☰ الدروس</button></div>
+  <header class="lesson-site-header">
+    <a href="index.html">منصة الفيزياء <bdi class="site-author-mark" data-site-author dir="ltr"></bdi> <span>· الصف الأول الثانوي</span></a>
+  </header>
+  <div id="menu-backdrop" hidden></div>
+
+  <div class="layout">
+    <nav id="menu" aria-label="قائمة الدروس" aria-hidden="true" inert>
+      <div class="menu-header"><h2>قائمة الدروس</h2><button id="menu-close" type="button" aria-label="إغلاق قائمة الدروس">×</button></div>
+      <div id="menu-progress">
+        <div class="progress-label"><span id="lesson-progress-caption">تقدم الوحدة الحالية</span><strong id="lesson-progress-label">0%</strong></div>
+        <div id="lesson-progress" class="progress-track" role="progressbar" aria-label="نسبة إكمال الوحدة الحالية" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="lesson-progress-fill" class="progress-fill"></span>
+        </div>
+        <button id="clear-progress" class="clear-progress-button" type="button">مسح التقدم</button>
+        <p id="progress-status" class="progress-status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="menu-groups"></div>
+    </nav>
+    <main id="lesson">
+    <nav class="lesson-breadcrumb" aria-label="مسار التنقل">
+      <a href="index.html">الرئيسية</a><span aria-hidden="true">›</span>
+      <a href="index.html#unit-two">الوحدة الثانية: الحركة</a><span aria-hidden="true">›</span>
+      <span aria-current="page">الموضع والزمن</span>
+    </nav>
+
+    <section class="lesson-intro border-t-4 border-teal-600">
+      <p class="mb-1 font-bold text-teal-700">الدرس الثاني · الوحدة الثانية</p>
+      <h1 class="mb-2 mt-0">أين أنت الآن؟</h1>
+      <h2 class="mb-2 text-xl font-extrabold">الموقع يحتاج إلى مرجع</h2>
+      <p class="mb-0 text-slate-600">لكي نحدد موضع جسم، نحتاج أولاً إلى تحديد نقطة إسناد (Reference Point).</p>
+    </section>
+
+    <section class="border-t-4 border-blue-800">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <h2 class="m-0">الموضع على خط مستقيم</h2>
+        <span class="interactive-badge mb-0">نشاط تفاعلي</span>
+      </div>
+      <p class="mt-0 text-slate-600">حرّك المؤشر لترى كيف يحدد الاتجاه إشارة الموضع.</p>
+
+      <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-6">
+        <div class="relative mx-auto h-28 max-w-3xl" dir="ltr" aria-label="محور موضع من سالب عشرة إلى موجب عشرة أمتار">
+          <div class="absolute inset-x-0 top-14 h-1 rounded-full bg-slate-400"></div>
+          <div class="absolute left-1/2 top-10 h-9 w-0.5 -translate-x-1/2 bg-teal-700"></div>
+          <span class="absolute left-1/2 top-0 -translate-x-1/2 whitespace-nowrap rounded-full bg-teal-50 px-3 py-1 text-xs font-bold text-teal-800 sm:text-sm" dir="rtl">نقطة الإسناد (0)</span>
+          <span class="absolute left-0 top-[4.25rem] text-sm font-bold text-slate-500">−10 m</span>
+          <span class="absolute right-0 top-[4.25rem] text-sm font-bold text-slate-500">+10 m</span>
+          <span id="position-car" class="absolute top-7 -translate-x-1/2 text-3xl transition-[left] duration-200" style="left:50%" aria-hidden="true">🚗</span>
+        </div>
+
+        <div class="mx-auto max-w-3xl">
+          <label for="position-slider" class="mb-1 block font-bold text-blue-900">حرّك السيارة على المحور</label>
+          <input id="position-slider" type="range" min="-10" max="10" step="1" value="0" dir="ltr" aria-valuetext="0 متر" aria-describedby="position-readout">
+          <div class="mt-2 flex justify-between text-xs text-slate-500" dir="ltr"><span>اتجاه اليسار (−)</span><span>اتجاه اليمين (+)</span></div>
+          <p id="position-readout" class="motion-equation mb-0" aria-live="polite">
+            الموضع (<bdi dir="ltr">d</bdi>) = <bdi id="position-value" dir="ltr">0</bdi> متر
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t-4 border-teal-600">
+      <h2>المسافة والإزاحة</h2>
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <article class="rounded-2xl border border-teal-200 bg-teal-50 p-5">
+          <div class="mb-3 flex items-center gap-3">
+            <span class="text-4xl" aria-hidden="true">〰️</span>
+            <h3 class="m-0 text-teal-900">المسافة (Distance)</h3>
+          </div>
+          <p class="mb-0">المسافة هي <strong>طول المسار الكلي</strong> الذي يقطعه الجسم، بصرف النظر عن اتجاه الحركة. إنها كمية قياسية.</p>
+        </article>
+        <article class="rounded-2xl border border-blue-200 bg-blue-50 p-5">
+          <div class="mb-3 flex items-center gap-3">
+            <span class="text-4xl text-blue-800" aria-hidden="true">➜</span>
+            <h3 class="m-0 text-blue-900">الإزاحة (Displacement)</h3>
+          </div>
+          <p>الإزاحة هي التغيّر في موضع الجسم من نقطة البداية إلى نقطة النهاية، مع تحديد الاتجاه.</p>
+          <p class="motion-equation mb-0" dir="ltr"><bdi>Δd = d<sub>f</sub> − d<sub>i</sub></bdi></p>
+        </article>
+      </div>
+
+      <div class="mt-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-6">
+        <h3 class="mt-0">مثال: مشي الطالب</h3>
+        <p>تحرّك الطالب من <bdi dir="ltr">0 m</bdi> إلى <bdi dir="ltr">+5 m</bdi>، ثم عاد إلى <bdi dir="ltr">+2 m</bdi>.</p>
+
+        <div class="overflow-hidden rounded-xl bg-slate-50 p-2 sm:p-4">
+          <svg viewBox="0 0 600 150" role="img" aria-labelledby="walk-title walk-desc" class="mx-auto block w-full max-w-3xl" dir="ltr">
+            <title id="walk-title">مسار الطالب ذهاباً ثم عودة</title>
+            <desc id="walk-desc">بدأ الطالب عند صفر، مشى إلى موجب خمسة أمتار، ثم عاد إلى موجب مترين.</desc>
+            <defs>
+              <marker id="forward-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#1e3a8a"></path>
+              </marker>
+              <marker id="backward-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,0 L8,4 L0,8 Z" fill="#d97706"></path>
+              </marker>
+            </defs>
+            <line x1="70" y1="88" x2="510" y2="88" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"></line>
+            <line x1="78" y1="62" x2="500" y2="62" stroke="#1e3a8a" stroke-width="5" marker-end="url(#forward-arrow)"></line>
+            <line x1="500" y1="45" x2="255" y2="45" stroke="#d97706" stroke-width="5" marker-end="url(#backward-arrow)"></line>
+            <line x1="70" y1="80" x2="70" y2="98" stroke="#475569" stroke-width="3"></line>
+            <line x1="246" y1="80" x2="246" y2="98" stroke="#475569" stroke-width="3"></line>
+            <line x1="510" y1="80" x2="510" y2="98" stroke="#475569" stroke-width="3"></line>
+            <text x="70" y="126" text-anchor="middle" fill="#334155" font-size="18" font-family="Cairo, sans-serif">0 m · البداية</text>
+            <text x="246" y="126" text-anchor="middle" fill="#334155" font-size="18" font-family="Cairo, sans-serif">+2 m · النهاية</text>
+            <text x="510" y="126" text-anchor="middle" fill="#334155" font-size="18" font-family="Cairo, sans-serif">+5 m</text>
+            <text x="290" y="32" text-anchor="middle" fill="#92400e" font-size="16" font-family="Cairo, sans-serif">العودة 3 m</text>
+            <text x="290" y="57" text-anchor="middle" fill="#1e3a8a" font-size="16" font-family="Cairo, sans-serif">ذهاب 5 m</text>
+            <text x="70" y="74" text-anchor="middle" font-size="25">🚶</text>
+          </svg>
+        </div>
+
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <p class="motion-equation m-0" dir="rtl">المسافة (Distance) = <bdi dir="ltr">5 + 3 = 8 m</bdi></p>
+          <p class="motion-equation m-0" dir="rtl">الإزاحة (Displacement) = <bdi dir="ltr">2 − 0 = +2 m</bdi><br><span class="text-sm font-semibold">اتجاه اليمين</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t-4 border-blue-800">
+      <h2>الفترة الزمنية</h2>
+      <p>الفترة الزمنية هي الزمن المنقضي بين بداية الحركة ونهايتها.</p>
+      <div class="motion-equation text-xl" dir="ltr"><bdi>Δt = t<sub>f</sub> − t<sub>i</sub></bdi></div>
+      <p class="mb-0">إذا بدأت التجربة عند <bdi dir="ltr">t₁ = 2 s</bdi> وانتهت عند <bdi dir="ltr">t₂ = 6 s</bdi>، فإن الفترة الزمنية:</p>
+      <p class="motion-equation" dir="ltr"><bdi>Δt = 6 − 2 = 4 s</bdi></p>
+    </section>
+
+    <nav class="lesson-navigation" aria-label="التنقل بين الدروس">
+      <a class="lesson-nav-button lesson-nav-next w-full sm:w-auto" href="lesson7.html">التالي: منحنى الموضع والزمن <span aria-hidden="true">←</span></a>
+    </nav>
+    </main>
+
+  <script>
+    const positionSlider = document.getElementById("position-slider");
+    const positionValue = document.getElementById("position-value");
+    const positionCar = document.getElementById("position-car");
+
+    positionSlider.addEventListener("input", () => {
+      const position = Number(positionSlider.value);
+      positionValue.textContent = position > 0 ? `+${position}` : String(position);
+      positionCar.style.left = `${((position + 10) / 20) * 100}%`;
+      positionSlider.setAttribute("aria-valuetext", `${position} متر`);
+    });
+  </script>
+  <script src="lesson-data.js" defer></script>
+  <script src="script.js" defer></script>
+  <footer class="site-footer" data-site-footer></footer>
+</body>
+</html>

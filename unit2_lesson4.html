@@ -1,0 +1,176 @@
+<!doctype html>
+<!-- Copyright notice: author and year are maintained in site-config.js. -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="author" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="الدرس الرابع في الوحدة الثانية: السرعة المتجهة.">
+  <title>الدرس الرابع: السرعة المتجهة | منصة الفيزياء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site-theme.css">
+  <script src="site-config.js" defer></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800" data-static-lesson-index="7">
+  <div id="menu-toggle-bar"><button id="menu-open" type="button" aria-label="الدروس" aria-controls="menu" aria-expanded="false">☰ الدروس</button></div>
+  <header class="lesson-site-header">
+    <a href="index.html">منصة الفيزياء <bdi class="site-author-mark" data-site-author dir="ltr"></bdi> <span>· الصف الأول الثانوي</span></a>
+  </header>
+  <div id="menu-backdrop" hidden></div>
+
+  <div class="layout">
+    <nav id="menu" aria-label="قائمة الدروس" aria-hidden="true" inert>
+      <div class="menu-header"><h2>قائمة الدروس</h2><button id="menu-close" type="button" aria-label="إغلاق قائمة الدروس">×</button></div>
+      <div id="menu-progress">
+        <div class="progress-label"><span id="lesson-progress-caption">تقدم الوحدة الحالية</span><strong id="lesson-progress-label">0%</strong></div>
+        <div id="lesson-progress" class="progress-track" role="progressbar" aria-label="نسبة إكمال الوحدة الحالية" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="lesson-progress-fill" class="progress-fill"></span>
+        </div>
+        <button id="clear-progress" class="clear-progress-button" type="button">مسح التقدم</button>
+        <p id="progress-status" class="progress-status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="menu-groups"></div>
+    </nav>
+
+    <main id="lesson">
+      <nav class="lesson-breadcrumb" aria-label="مسار التنقل">
+        <a href="index.html">الرئيسية</a><span aria-hidden="true">›</span>
+        <a href="index.html#unit-two">الوحدة الثانية: الحركة</a><span aria-hidden="true">›</span>
+        <span aria-current="page">السرعة المتجهة</span>
+      </nav>
+
+      <section class="lesson-intro border-t-4 border-teal-600">
+        <p class="mb-1 font-bold text-teal-700">الدرس الرابع · الوحدة الثانية</p>
+        <h1 class="mb-2 mt-0">السرعة المتجهة</h1>
+        <p class="mb-0 text-slate-600">نقارن بين السرعة القياسية والسرعة المتجهة، ونتعلم كيف يصف المقدار والاتجاه حركة الجسم.</p>
+      </section>
+
+      <section class="border-t-4 border-blue-800">
+        <h2>أسئلة تمهيدية</h2>
+        <p class="mt-0 text-slate-600">اختر الإجابة المناسبة لمراجعة ما تعلمته عن منحنى الموضع والزمن والإزاحة.</p>
+
+        <article class="q prerequisite-question bg-blue-50" data-prerequisite-question>
+          <h3 id="prerequisite-q1-title">١. ماذا يمثل ميل الخط في منحنى الموضع والزمن؟</h3>
+          <div class="prerequisite-choices" role="group" aria-labelledby="prerequisite-q1-title">
+            <button type="button" data-correct="false">(أ) الزمن</button>
+            <button type="button" data-correct="true">(ب) السرعة</button>
+            <button type="button" data-correct="false">(ج) المسافة</button>
+          </div>
+          <p class="prerequisite-feedback" data-feedback role="status" aria-live="polite"></p>
+        </article>
+
+        <article class="q prerequisite-question bg-blue-50" data-prerequisite-question>
+          <h3 id="prerequisite-q2-title">٢. الإزاحة كمية متجهة، فماذا يعني ذلك؟</h3>
+          <div class="prerequisite-choices" role="group" aria-labelledby="prerequisite-q2-title">
+            <button type="button" data-correct="false">(أ) لها مقدار فقط</button>
+            <button type="button" data-correct="true">(ب) لها مقدار واتجاه</button>
+            <button type="button" data-correct="false">(ج) ليس لها وحدة قياس</button>
+          </div>
+          <p class="prerequisite-feedback" data-feedback role="status" aria-live="polite"></p>
+        </article>
+      </section>
+
+      <section class="border-t-4 border-teal-600">
+        <h2>السرعة القياسية والسرعة المتجهة</h2>
+        <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <article class="rounded-2xl border border-teal-200 bg-teal-50 p-5">
+            <div class="mb-3 flex items-center gap-3">
+              <svg class="h-10 w-10 text-teal-700" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M8 32a16 16 0 1 1 32 0" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+                <path d="M14 27l3 2M19 18l2 3M29 18l-2 3M34 27l-3 2M24 31l8-11" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+                <circle cx="24" cy="32" r="2.5" fill="currentColor"></circle>
+                <path d="M11 36h26" stroke="currentColor" stroke-width="3" stroke-linecap="round"></path>
+              </svg>
+              <h3 class="m-0 text-teal-900">السرعة القياسية (Speed)</h3>
+            </div>
+            <p>كمية قياسية تعتمد على المسافة الكلية، ولا تهتم بالاتجاه.</p>
+            <p class="motion-equation mb-0" dir="ltr"><bdi>v = d / t</bdi></p>
+          </article>
+
+          <article class="rounded-2xl border border-blue-200 bg-blue-50 p-5">
+            <div class="mb-3 flex items-center gap-3">
+              <span class="text-4xl" aria-hidden="true">🧭</span>
+              <h3 class="m-0 text-blue-900">السرعة المتجهة (Velocity)</h3>
+            </div>
+            <p>كمية متجهة تعتمد على الإزاحة وتهتم بالاتجاه، مثل <bdi dir="ltr">20 m/s</bdi> شرقاً.</p>
+            <p class="motion-equation mb-0" dir="ltr"><bdi>v⃗ = Δd / Δt</bdi></p>
+          </article>
+        </div>
+
+        <div class="motion-equation border-teal-200 bg-teal-50 text-lg" dir="ltr">
+          <bdi>v⃗ = Δd / Δt = (d<sub>f</sub> − d<sub>i</sub>) / (t<sub>f</sub> − t<sub>i</sub>)</bdi>
+        </div>
+      </section>
+
+      <section class="border-t-4 border-blue-800">
+        <h2>السرعة المتوسطة والسرعة اللحظية</h2>
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <article class="rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 class="mt-0">السرعة المتوسطة</h3>
+            <p class="mb-0">الإزاحة الكلية مقسومة على الزمن الكلي.</p>
+          </article>
+          <article class="rounded-2xl border border-slate-200 bg-white p-5">
+            <h3 class="mt-0">السرعة اللحظية</h3>
+            <p class="mb-0">السرعة عند لحظة معينة، مثل قراءة عداد السيارة.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="examples-card border-t-4 border-amber-500">
+        <h2>مثال محلول</h2>
+        <p>تحركت سيارة من <bdi dir="ltr">d<sub>i</sub> = 10 m</bdi> إلى <bdi dir="ltr">d<sub>f</sub> = 50 m</bdi> خلال <bdi dir="ltr">4 s</bdi>. احسب السرعة المتجهة.</p>
+        <button id="solution-toggle" type="button" aria-expanded="false" aria-controls="worked-solution">إظهار الحل</button>
+        <div id="worked-solution" class="mt-4 rounded-xl border border-amber-200 bg-white p-4" hidden>
+          <ol class="m-0 space-y-3">
+            <li>القانون: <bdi dir="ltr">v⃗ = Δd / Δt</bdi></li>
+            <li>التعويض: <bdi dir="ltr">v⃗ = (50 − 10) / 4</bdi></li>
+            <li>النتيجة: <bdi dir="ltr">v⃗ = 10 m/s</bdi> في الاتجاه الموجب.</li>
+          </ol>
+        </div>
+      </section>
+
+      <nav class="lesson-navigation" aria-label="التنقل بين الدروس">
+        <a class="lesson-nav-button lesson-nav-previous" href="lesson7.html">الدرس السابق: منحنى الموضع والزمن</a>
+        <a class="lesson-nav-button lesson-nav-next" href="unit2_lesson5.html">الدرس التالي: الرياضيات لغة الفيزياء</a>
+      </nav>
+    </main>
+  </div>
+
+  <script>
+    document.querySelectorAll("[data-prerequisite-question]").forEach(question => {
+      const options = Array.from(question.querySelectorAll("button[data-correct]"));
+      const feedback = question.querySelector("[data-feedback]");
+      options.forEach(option => {
+        option.addEventListener("click", () => {
+          if (options.some(item => item.disabled)) return;
+          const correct = options.find(item => item.dataset.correct === "true");
+          const isCorrect = option.dataset.correct === "true";
+          option.classList.add(isCorrect ? "ok" : "no");
+          if (!isCorrect) correct.classList.add("ok");
+          options.forEach(item => { item.disabled = true; });
+          feedback.classList.add(isCorrect ? "feedback-ok" : "feedback-no");
+          feedback.textContent = isCorrect
+            ? "إجابة صحيحة!"
+            : `إجابة غير صحيحة. الإجابة الصحيحة: ${correct.textContent.trim()}`;
+        });
+      });
+    });
+
+    const solutionToggle = document.getElementById("solution-toggle");
+    const workedSolution = document.getElementById("worked-solution");
+    solutionToggle.addEventListener("click", () => {
+      const isExpanded = solutionToggle.getAttribute("aria-expanded") === "true";
+      solutionToggle.setAttribute("aria-expanded", String(!isExpanded));
+      workedSolution.hidden = isExpanded;
+      solutionToggle.textContent = isExpanded ? "إظهار الحل" : "إخفاء الحل";
+    });
+  </script>
+  <script src="lesson-data.js" defer></script>
+  <script src="script.js" defer></script>
+  <footer class="site-footer" data-site-footer></footer>
+</body>
+</html>
