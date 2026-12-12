@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>القوى المتفاعلة (قوى التأثير المتبادل)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="site-theme.css">
+  <script src="site-config.js" defer></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800" data-static-lesson-index="11">
+  <div id="menu-toggle-bar"><button id="menu-open" type="button" aria-label="الدروس" aria-controls="menu" aria-expanded="false">☰ الدروس</button></div>
+  <header class="lesson-site-header">
+    <a href="index.html">منصة الفيزياء  <span>· الصف الأول الثانوي</span></a>
+    <a class="glossary-nav-link" href="glossary.html">📖 المسرد</a>
+  </header>
+  <div id="menu-backdrop" hidden></div>
+
+  <div class="layout">
+    <nav id="menu" aria-label="قائمة الدروس" aria-hidden="true" inert>
+      <div class="menu-header"><h2>قائمة الدروس</h2><button id="menu-close" type="button" aria-label="إغلاق قائمة الدروس">×</button></div>
+      <div id="menu-progress">
+        <div class="progress-label"><span id="lesson-progress-caption">تقدم الوحدة الحالية</span><strong id="lesson-progress-label">0%</strong></div>
+        <div id="lesson-progress" class="progress-track" role="progressbar" aria-label="نسبة إكمال الوحدة الحالية" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="lesson-progress-fill" class="progress-fill"></span>
+        </div>
+        <button id="clear-progress" class="clear-progress-button" type="button">مسح التقدم</button>
+        <p id="progress-status" class="progress-status" role="status" aria-live="polite"></p>
+      </div>
+      <div id="menu-groups"></div>
+    </nav>
+
+    <main id="lesson"></main>
+  </div>
+
+  <script src="lesson-data.js" defer></script>
+  <script src="script.js" defer></script>
+  <footer class="site-footer" data-site-footer></footer>
+</body>
+</html>

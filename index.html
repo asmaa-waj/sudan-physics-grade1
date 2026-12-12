@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="site-theme.css">
   <script src="site-config.js" defer></script>
-  
+
   <style>
     /* --- Visual Enhancements for index.html --- */
     body {
@@ -78,6 +78,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 1.5rem;
+      margin-bottom: 2rem;
     }
     
     .home-lesson-card {
@@ -173,12 +174,35 @@
       background: #0d9488;
       border-radius: 2px;
     }
+
+    /* Chapter Sub-headings for Unit 3 */
+    .home-chapter-heading {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 2.5rem 0 1.5rem 0;
+      padding-right: 1rem;
+      border-right: 4px solid #0d9488;
+    }
+
+    /* Placeholder Card for future chapters */
+    .placeholder-card {
+      opacity: 0.6;
+      border-style: dashed !important;
+      background: #f8fafc !important;
+    }
+    .placeholder-card:hover {
+      transform: none !important;
+      box-shadow: none !important;
+      border-color: #e2e8f0 !important;
+    }
   </style>
 </head>
 <body class="home-page">
   <header class="home-header">
     <a class="home-brand" href="index.html" aria-label="العودة إلى الرئيسية">⚛️ <span>منصة الفيزياء</span> </a>
     <span class="home-grade">الصف الأول الثانوي · منهج السودان</span>
+    <a class="glossary-nav-link" href="glossary.html">📖 المسرد</a>
   </header>
 
   <main>
@@ -288,6 +312,118 @@
         </article>
       </div>
     </section>
+
+    <!-- Unit 3 Section -->
+    <section class="home-lessons" id="unit-three" style="margin-top: 4rem;">
+      <div class="home-section-heading">
+        <div>
+          <p class="home-eyebrow" style="color: #0d9488; font-weight: 700;">الوحدة الثالثة</p>
+          <h2>القوة</h2>
+        </div>
+        <p style="color: #64748b; margin-top: 0.5rem;">اكتشف مفاهيم القوة وقوانين نيوتن للحركة.</p>
+      </div>
+
+      <!-- Chapter 1 -->
+      <h3 class="home-chapter-heading">الفصل الأول: القوى في بعد واحد</h3>
+      <div class="lesson-card-grid">
+        <article class="home-lesson-card">
+          <span class="home-lesson-number">الدرس الأول</span>
+          <h3>💪 القوة والحركة</h3>
+          <p>تعرّف على مفهوم القوة والقوة المحصلة وكيف تؤثر على حركة الأجسام.</p>
+          <a href="unit3_lesson1.html" class="home-lesson-link">ابدأ الدرس <span aria-hidden="true">←</span></a>
+        </article>
+        <article class="home-lesson-card">
+          <span class="home-lesson-number">الدرس الثاني</span>
+          <h3>📐 قوانين نيوتن في الحركة</h3>
+          <p>تعلّم قوانين نيوتن الثلاثة وطبّق القانون الثاني على الحركة في خط مستقيم.</p>
+          <a href="unit3_lesson2.html" class="home-lesson-link">ابدأ الدرس <span aria-hidden="true">←</span></a>
+        </article>
+        <article class="home-lesson-card">
+          <span class="home-lesson-number">الدرس الثالث</span>
+          <h3>🤝 القوى المتفاعلة</h3>
+          <p>افهم أزواج الفعل ورد الفعل ولماذا تؤثر القوتان في جسمين مختلفين.</p>
+          <a href="unit3_lesson3.html" class="home-lesson-link">ابدأ الدرس <span aria-hidden="true">←</span></a>
+        </article>
+        <article class="home-lesson-card assessment-card">
+          <span class="home-lesson-number">تقويم الفصل</span>
+          <h3>🏆 تقويم الفصل الأول</h3>
+          <p>اختبر فهمك للقوة المحصلة وقوانين نيوتن للحركة في بعد واحد.</p>
+          <a href="assessment3.html" class="home-lesson-link">ابدأ التقويم <span aria-hidden="true">←</span></a>
+        </article>
+      </div>
+
+      <!-- Chapter 2 -->
+      <h3 class="home-chapter-heading">الفصل الثاني: القوى في بعدين</h3>
+      <div class="lesson-card-grid">
+        <article class="home-lesson-card">
+          <span class="home-lesson-number">الدرس الأول</span>
+          <h3>🧭 المتجهات</h3>
+          <p>تعرّف إلى الكميات القياسية والمتجهة وتمثيل المتجهات وجمعها.</p>
+          <a href="unit3_lesson4.html" class="home-lesson-link">ابدأ الدرس <span aria-hidden="true">←</span></a>
+        </article>
+        <article class="home-lesson-card">
+          <span class="home-lesson-number">الدرس الثاني</span>
+          <h3>🧤 الاحتكاك</h3>
+          <p>تعرّف على أنواع الاحتكاك واتجاهه والعوامل المؤثرة فيه وتطبيقاته.</p>
+          <a href="unit3_lesson5.html" class="home-lesson-link">ابدأ الدرس <span aria-hidden="true">←</span></a>
+        </article>
+        <article class="home-lesson-card">
+          <span class="home-lesson-number">الدرس الثالث</span>
+          <h3>🧭 القوة والحركة في بعدين</h3>
+          <p>حلل القوى إلى مركباتها، وطبّق شروط الاتزان في بعدين.</p>
+          <a href="unit3_lesson6.html" class="home-lesson-link">ابدأ الدرس <span aria-hidden="true">←</span></a>
+        </article>
+        <article class="home-lesson-card assessment-card">
+          <span class="home-lesson-number">تقويم الفصل</span>
+          <h3>🏆 تقويم الفصل الثاني</h3>
+          <p>اختبر فهمك للمتجهات والاحتكاك والاتزان في بعدين.</p>
+          <a href="assessment4.html" class="home-lesson-link">ابدأ التقويم <span aria-hidden="true">←</span></a>
+        </article>
+      </div>
+
+      <!-- Chapter 3 -->
+      <h3 class="home-chapter-heading">الفصل الثالث: الحركة في بعدين</h3>
+      <div class="lesson-card-grid">
+        <article class="home-lesson-card">
+          <span class="home-lesson-number">الدرس الأول</span>
+          <h3>🏹 حركة المقذوفات</h3>
+          <p>اكتشف استقلالية الحركة الأفقية والرأسية، ومسار المقذوف ومعادلات حركته.</p>
+          <a href="unit3_lesson7.html" class="home-lesson-link">ابدأ الدرس <span aria-hidden="true">←</span></a>
+        </article>
+        <article class="home-lesson-card">
+          <span class="home-lesson-number">الدرس الثاني</span>
+          <h3>🎡 الحركة الدائرية المنتظمة</h3>
+          <p>تعرّف على السرعة المماسية والتسارع المركزي والقوة الجاذبة المركزية.</p>
+          <a href="unit3_lesson8.html" class="home-lesson-link">ابدأ الدرس <span aria-hidden="true">←</span></a>
+        </article>
+        <article class="home-lesson-card">
+          <span class="home-lesson-number">الدرس الثالث</span>
+          <h3>🚘 السرعة المتجهة النسبية</h3>
+          <p>قارن حركة الأجسام بالنسبة إلى مراقبين مختلفين، واحسب السرعة النسبية.</p>
+          <a href="unit3_lesson9.html" class="home-lesson-link">ابدأ الدرس <span aria-hidden="true">←</span></a>
+        </article>
+        <article class="home-lesson-card">
+          <span class="home-lesson-number">الدرس الرابع</span>
+          <h3>🌌 الجاذبية</h3>
+          <p>اكتشف قانون الجذب العام لنيوتن والفرق بين الكتلة والوزن.</p>
+          <a href="unit3_lesson10.html" class="home-lesson-link">ابدأ الدرس <span aria-hidden="true">←</span></a>
+        </article>
+        <article class="home-lesson-card assessment-card">
+          <span class="home-lesson-number">تقويم الفصل</span>
+          <h3>🏆 تقويم الفصل الثالث</h3>
+          <p>اختبر فهمك للمقذوفات والحركة الدائرية والسرعة النسبية والجاذبية.</p>
+          <a href="assessment5.html" class="home-lesson-link">ابدأ التقويم <span aria-hidden="true">←</span></a>
+        </article>
+      </div>
+    </section>
+    <article class="final-exam-home-card">
+      <div>
+        <span class="final-exam-badge">التحدي الأخير</span>
+        <h2>الامتحان النهائي الشامل</h2>
+        <p>اختبر حصيلتك في الوحدات الثلاث عبر 15 سؤالاً في الفيزياء.</p>
+      </div>
+      <a href="final_exam.html" class="final-exam-home-link">ابدأ الامتحان <span aria-hidden="true">←</span></a>
+    </article>
   </main>
 
   <footer class="site-footer" data-site-footer></footer>

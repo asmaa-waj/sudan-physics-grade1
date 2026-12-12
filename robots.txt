@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://asmaa-waj.github.io/sudan-physics-grade1/sitemap.xml
